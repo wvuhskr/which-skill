@@ -32,6 +32,9 @@ class Cli(unittest.TestCase):
         self.assertLessEqual(set(fields), {'name', 'description', 'license'})
         self.assertLess(len(text.splitlines()), 500)
         self.assertIn('Copy each `url` exactly', text)
+        self.assertIn('## Public-only mode', text)
+        self.assertIn('even when an installed skill fits', text)
+        self.assertIn('/which-skill public', fields['description'])
 
     def test_inventory_cli_runs_from_a_project_with_planted_scripts(self):
         proj = self.tmp / 'proj'

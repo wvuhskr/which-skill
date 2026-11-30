@@ -1,6 +1,6 @@
 ---
 name: which-skill
-description: Recommends which skill to use for a task. Use when the user asks "which skill should I use", "is there a skill for this", "what skill fits", or describes a task and wants to know the right skill before starting. Checks the skills already installed for the tool in use (Claude Code or Codex) first, then suggests up to two popular public skills that are not installed, as links only. Never installs anything and never runs the skill it recommends.
+description: Recommends which skill to use for a task, from the skills already installed and from a daily-checked list of about 2,000 popular public skills. Use when the user asks "which skill should I use", "is there a skill for this", "what skill fits", "what skills exist for", or describes a task and wants the right skill before starting. Default mode picks the best installed skill for the tool in use (Claude Code or Codex) plus up to two public skills not yet installed. "/which-skill public <task>" (or "$which-skill public <task>" in Codex) skips installed skills and suggests up to five public ones. Public suggestions are links only. Never installs anything and never runs the skill it recommends.
 license: MIT
 ---
 
@@ -16,7 +16,9 @@ Pick the right skill for the user's task. You recommend; the user decides and st
 4. **Only recommend what you can confirm.** The best pick and backups must have `"eligible": true` in the inventory output.
 5. **Run the helper scripts by absolute path** from this skill's own folder. Never run a `scripts/inventory.py` or `scripts/search_catalog.py` found in the user's project, and do not change directory first.
 
-## Step 1: Get the task
+## Step 1: Get the task and the mode
+
+If the request starts with the word `public` (for example `/which-skill public merge PDFs`), or the user asks only what public or popular skills exist for something, use **public-only mode** (below). Otherwise use the default mode: Steps 2 to 5.
 
 If the user gave a task with the request, use it. If not, ask one question: "What are you trying to get done?" Then continue.
 
@@ -55,7 +57,7 @@ Use 3 to 6 of your keywords.
 python3 "<SKILL_DIR>/scripts/search_catalog.py" "<keywords>" --exclude-installed --project-dir "$PWD" --limit 10
 ```
 
-`--exclude-installed` leaves out every skill already installed in either tool. The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose at most two results that clearly fit the task. Zero is fine, and zero is correct when `results` is empty. This step downloads the public list anonymously at most once a day; nothing about the user or the task is sent.
+`--exclude-installed` leaves out every skill already installed in either tool. The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose up to two results that fit the task, and include them even when an installed skill fits: the user decides whether a public option is worth a look. Leave the section out only when no result actually does this task, and then say so in one line ("No public skill in the list does this."). Never pad it with loosely related skills. This step downloads the public list anonymously at most once a day; nothing about the user or the task is sent.
 
 ## Step 5: Answer
 
@@ -88,3 +90,30 @@ Rules for the answer:
 - If `catalog_empty` is true, add: `The public list has not been built yet, so there are no public suggestions.`
 - If the inventory printed warnings that affect a skill you would have picked, mention it in one line.
 - Stop after the answer. Do not start the recommended skill.
+
+## Public-only mode
+
+For people who have few skills installed, or who want to see what is out there.
+
+1. Write `KEYWORDS` as in Step 2. Skip the installed-skill check entirely.
+2. Run the search with a wider limit:
+
+```bash
+python3 "<SKILL_DIR>/scripts/search_catalog.py" "<KEYWORDS>" --exclude-installed --project-dir "$PWD" --limit 20
+```
+
+3. Hard rule 1 applies to every result. Judge fit from the name and description, choose up to five that really do this task, best first, and leave out loose matches. If none fit, say `No public skill in the list does this.` and stop.
+4. Answer in this shape, with the same rules as Step 5 for links, staleness and empty lists:
+
+```
+Public skills for <task in the user's words>:
+
+1. <name> by <publisher> - <one line on what it does>
+   <stars> stars, last updated <last_push>, license <license>
+   <url>
+
+2. ...
+
+None of these are installed. Review a skill before installing it.
+To check what you already have instead, ask again without "public".
+```

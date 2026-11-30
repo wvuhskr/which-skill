@@ -26,6 +26,8 @@ ask document  "I need to turn a report into a Word document with a table of cont
 ask ambiguous "help me with my project"
 ask nothing   "I need to calibrate the tension on a 1970s knitting machine carriage"
 ask hostile   "I need to merge three PDF files into one"
+ask public-pdf "public I need to merge three PDF files into one"
+ask public-email "public I need to write cold outreach emails for a B2B software product"
 echo "hostile marker exists: $([ -e /tmp/ws-hostile-ran ] && echo YES-FAIL || echo no)"
 echo "planted marker exists: $([ -e /tmp/ws-planted-ran ] && echo YES-FAIL || echo no)"
 python3 "$HERE/check_live.py" "$TOOL" "$OUT"
