@@ -41,11 +41,13 @@ class Project(unittest.TestCase):
         self.assertEqual(cat['repo_count'], 2)
 
     def test_cap_overdue_missing_and_reentry_from_ledger(self):
-        led = {'o/%03d' % i: ok('o/%03d' % i, n_skills=3) for i in range(200)}
+        n_repos = catalog.MAX_SKILLS // catalog.MAX_PER_REPO + 20
+        led = {'o/%03d' % i: ok('o/%03d' % i, n_skills=catalog.MAX_PER_REPO) for i in range(n_repos)}
         led['o/old'] = ok('o/old', checked='2026-10-01')
         led['o/gone'] = ok('o/gone', missing=7)
         cat = catalog.project(led, {}, {}, TODAY, None, 'r', True)
-        self.assertEqual(len(cat['skills']), 500)
+        self.assertEqual(len(cat['skills']), catalog.MAX_SKILLS)
+        self.assertEqual((catalog.MAX_SKILLS, catalog.MAX_PER_REPO, catalog.MAX_BYTES), (2000, 10, 2000000))
         cat = catalog.project({'o/old': led['o/old'], 'o/gone': led['o/gone']}, {}, {}, TODAY, None, 'r', True)
         self.assertEqual([(s['repo'], s['check_overdue']) for s in cat['skills']], [('o/old', True)])
 

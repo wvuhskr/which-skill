@@ -113,6 +113,11 @@ class Refresh(unittest.TestCase):
             self.assertIsNone(sc.refresh('https://example.invalid/c.json', NOW))
         self.assertFalse(self.cache.exists())
 
+    def test_download_limit_fits_the_builder_size_cap(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from builder import catalog
+        self.assertGreater(sc.MAX_BYTES, catalog.MAX_BYTES)
+
     def test_symlinked_cache_is_ignored(self):
         os.symlink(FIXTURE, self.cache)
         with mock.patch.object(sc.urllib.request, 'urlopen', side_effect=OSError('down')):

@@ -5,9 +5,9 @@ from datetime import date
 
 from builder import ledger, stars
 
-MAX_SKILLS = 500
-MAX_PER_REPO = 15
-MAX_BYTES = 400000
+MAX_SKILLS = 2000
+MAX_PER_REPO = 10
+MAX_BYTES = 2000000
 OVERDUE_DAYS = 45
 MISSING_LIMIT = 7
 KEYS = ('repo', 'owner', 'path', 'name', 'description', 'stars', 'pushed_at', 'license',
