@@ -1,11 +1,10 @@
 # which-skill
 
-An Agent Skill for Claude Code and Codex that tells you which skill to use for a task, whether you have 300 skills installed or none.
+An Agent Skill for Claude Code and Codex that finds the right skill for a task among the ones you already have, and tells you when a skill you're counting on won't actually run.
 
-It does two jobs:
+Once you have more than a few dozen skills installed, Claude Code and Codex cut the skill list short before the model sees it. On one test machine, Codex showed the model 204 of the 565 skills that were switched on. The model can't pick a skill it never saw. which-skill reads the full instructions of every installed skill, ranks them against your task, and only recommends ones it can confirm are switched on in the tool you're using. Skills that are switched off, hidden by another skill with the same name, or installed only in the other tool get flagged instead of recommended.
 
-- It finds the right skill among the ones you already have. Big skill collections get cut short before the model sees them, so this is easy to get wrong.
-- It finds public skills you don't have yet, from a list of about 2,000 popular skills on GitHub that is checked and refreshed every day.
+It also suggests public skills you don't have yet, from a list of about 2,000 popular skills on GitHub that is checked and refreshed every day.
 
 You get links and a recommendation. It never installs anything, and it never runs the skill it picks.
 
@@ -64,13 +63,13 @@ The public list lives in this repository (`skills/which-skill/catalog.json`), an
 
 ## Why it exists
 
-Claude Code and Codex both shorten their skill list once you have more than a few dozen skills installed. They trim or drop descriptions before the model sees them, and the model's own matching then misses skills you have. On one test machine, Codex showed the model 204 of the 565 skills that were switched on. which-skill reads the full skill files on disk, so it can still find a skill that got cut from that list.
+Claude Code and Codex both shorten their skill list once you have more than a few dozen skills installed. They trim or drop descriptions before the model sees them, and the model's own matching then misses skills you have. which-skill reads the full skill files on disk, so it can still find a skill that got cut from that list.
 
 The other half of the problem is finding new skills. There are thousands on GitHub and most of them are hard to judge from a name. The public list does that first pass for you.
 
 ## How it's different from other skill finders
 
-Most skill finders search a public directory and offer to install the top result. which-skill does both halves and stays hands-off:
+Most skill finders search a public directory and offer to install the top result. They don't look at what you already have. which-skill starts there and stays hands-off:
 
 - It checks what you already have first, and only recommends installed skills it can confirm are switched on in the tool you're using.
 - It reads each candidate's full instructions before it picks one. Names and one-line summaries can be misleading.
