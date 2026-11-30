@@ -32,8 +32,22 @@ Popular, not installed:
 Put `public` first to skip your installed skills and see up to five public ones. This is the mode to use when you're new to skills or just want to see what's out there:
 
 ```
-/which-skill public merge three PDF files into one
+/which-skill public write cold outreach emails for a B2B software product
+
+Public skills for writing cold outreach emails for a B2B software product:
+
+1. cold-email by coreyhaines31 - writes B2B cold emails and follow-ups, and covers what decides whether they reach the inbox.
+   63,586 stars, last updated 2026-11-26, license MIT
+   https://github.com/coreyhaines31/marketingskills/tree/2bf95edb.../skills/cold-email
+
+2. blitz-copy by Illyism - a general copywriting skill; cold outreach emails are one of the things it writes.
+   2,256 stars, last updated 2026-11-29, license MIT
+   https://github.com/Illyism/seo-skills/tree/c9ab4c16.../copywriting/blitz-copy
+
+None of these are installed. Review a skill before installing it.
 ```
+
+If you already have a skill with the same name, the answer says so and tells you how to start it.
 
 In Codex, start with `$which-skill` instead of `/which-skill`.
 
