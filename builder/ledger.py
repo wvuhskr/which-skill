@@ -2,6 +2,9 @@
 from datetime import date
 
 CAPS = {'A': 200, 'B': 50, 'C': 50}
+# Bump when verification rules change; older ledger entries are then re-checked through the normal queue.
+# v2 (2026-11-30): per-skill licenses accepted; skills in hidden folders (except .git) found.
+CHECKER_VERSION = 2
 TOTAL = 300
 
 
@@ -27,7 +30,7 @@ def admit(meta, today):
 
 
 def needs_work(meta, entry, today):
-    if not entry:
+    if not entry or entry.get('checker') != CHECKER_VERSION:
         return True
     if entry.get('default_branch') != meta['default_branch'] or entry.get('pushed_at') != meta['pushed_at']:
         return True

@@ -17,7 +17,7 @@ def meta(repo='o/r', stars_=100, created='2026-01-01T00:00:00Z', pushed='2026-11
 
 def entry(result='ok', checked='2026-11-20', pushed='2026-11-01T00:00:00Z', branch='main', skills=True):
     e = {'default_branch': branch, 'pushed_at': pushed, 'checked_commit': 'a' * 40, 'checked_on': checked,
-         'result': result, 'missing_builds': 0}
+         'result': result, 'missing_builds': 0, 'checker': ledger.CHECKER_VERSION}
     if result == 'ok':
         e['skills'] = [{'path': 'SKILL.md', 'name': 'r', 'description': 'd'}] if skills else []
     return e
@@ -44,6 +44,9 @@ class NeedsWork(unittest.TestCase):
         self.assertTrue(ledger.needs_work(m, entry(checked='2026-10-30'), TODAY))
         self.assertTrue(ledger.needs_work(m, entry(skills=False), TODAY))
         self.assertFalse(ledger.needs_work(m, entry(result='rejected:no_valid_skill'), TODAY))
+        old = entry()
+        old['checker'] = ledger.CHECKER_VERSION - 1
+        self.assertTrue(ledger.needs_work(m, old, TODAY), 'checked under an older rule')
 
 
 class Queue(unittest.TestCase):

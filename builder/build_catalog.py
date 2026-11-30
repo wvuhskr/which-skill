@@ -99,12 +99,12 @@ def verify(gh, meta, today):
     sha, tree_sha = c['sha'], c['commit']['tree']['sha']
     tree = gh.core('/repos/%s/git/trees/%s' % (repo, tree_sha), {'recursive': '1'})
     entry = {'default_branch': meta['default_branch'], 'pushed_at': meta['pushed_at'], 'checked_commit': sha,
-             'checked_on': today, 'missing_builds': 0, 'meta': meta}
+             'checked_on': today, 'missing_builds': 0, 'meta': meta, 'checker': ledger.CHECKER_VERSION}
     if tree.get('truncated'):
         return dict(entry, result='rejected:tree_too_large')
     paths = [t['path'] for t in tree.get('tree', []) if t.get('type') == 'blob'
              and (t['path'] == 'SKILL.md' or t['path'].endswith('/SKILL.md')) and t['path'].count('/') <= 6
-             and not any(part.startswith('.') for part in t['path'].split('/'))][:MAX_SKILL_FILES]
+             and '.git' not in t['path'].split('/')][:MAX_SKILL_FILES]
     skills = []
     for p in paths:
         folder = p.split('/')[-2] if '/' in p else repo.split('/')[1]

@@ -149,6 +149,22 @@ class Run(unittest.TestCase):
         self.assertEqual([(s['repo'], s['license']) for s in cat['skills']],
                          [('off/skills', 'Complete terms in LICENSE.txt')])
 
+    def test_skills_in_hidden_folders_are_found_but_git_folders_are_not(self):
+        gh = FakeGitHub({'o/hidden'})
+
+        def core(path, params=None):
+            if '/git/trees/' in path:
+                gh.core_calls += 1
+                return {'truncated': False, 'tree': [
+                    {'type': 'blob', 'path': '.claude/skills/hidden/SKILL.md'},
+                    {'type': 'blob', 'path': '.git/hooks/hidden/SKILL.md'}]}
+            return FakeGitHub.core(gh, path, params)
+        gh.core = core
+        self.run_bc(gh, bootstrap=True)
+        e = json.loads(self.files()[bc.LEDGER])['o/hidden']
+        self.assertEqual([s['path'] for s in e['skills']], ['.claude/skills/hidden/SKILL.md'])
+        self.assertEqual(e['checker'], bc.ledger.CHECKER_VERSION)
+
     def test_incomplete_search_aborts_with_files_identical(self):
         before = self.files()
         code, summary = self.run_bc(FakeGitHub(self.repos, fail_search=True))
