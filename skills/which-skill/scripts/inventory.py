@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import guard, match_score, parse_frontmatter, tokens
 
 DESC_LIMIT = 400
-CLAUDE_ORDER = {'personal': 0, 'synced': 1, 'project': 2, 'command': 3, 'plugin': 4}
+CLAUDE_ORDER = {'personal': 0, 'synced': 1, 'app': 2, 'project': 3, 'command': 4, 'plugin': 5}
+APP_DIR = Path('Library') / 'Application Support' / 'Claude' / 'local-agent-mode-sessions' / 'skills-plugin'
 
 
 def _read(path):
@@ -35,7 +36,7 @@ def record(md, tool, source, warnings, prefix='', enabled=True):
         warnings.append('unreadable: %s' % md)
         return None
     fields, err = parse_frontmatter(text)
-    if err and source != 'command':
+    if err and md.name == 'SKILL.md':
         warnings.append('%s: %s' % (md, err))
     name = fields.get('name') or (md.parent.name if md.name == 'SKILL.md' else md.stem)
     desc = fields.get('description', '')
@@ -125,9 +126,26 @@ def claude_regs(home, project_dir, env, warnings):
             mds = list(find_skills(ip / 'skills', 1))
             if (ip / 'SKILL.md').is_file():
                 mds.append(ip / 'SKILL.md')
+            if (ip / 'commands').is_dir():
+                mds += sorted((ip / 'commands').glob('*.md'))
             for md in mds:
                 regs.append(record(md, 'claude', 'plugin', warnings, pid.split('@')[0] + ':', enabled))
+    regs += claude_app_regs(Path(env.get('WHICH_SKILL_CLAUDE_APP_DIR') or home / APP_DIR), warnings)
     return [r for r in regs if r]
+
+
+def claude_app_regs(app_dir, warnings):
+    """Skills the Claude desktop app supplies itself (macOS). Uses the most recently updated bundle."""
+    try:
+        bundles = [b for b in app_dir.glob('*/*') if (b / '.claude-plugin' / 'plugin.json').is_file()]
+    except OSError:
+        return []
+    if not bundles:
+        return []
+    newest = max(bundles, key=lambda b: b.stat().st_mtime)
+    meta = _json(newest / '.claude-plugin' / 'plugin.json') or {}
+    prefix = (str(meta['name']) + ':') if meta.get('name') else ''
+    return [record(md, 'claude', 'app', warnings, prefix) for md in find_skills(newest / 'skills', 1)]
 
 
 def finalize(regs, tool):

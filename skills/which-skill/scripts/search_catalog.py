@@ -52,11 +52,14 @@ def cache_path():
 def refresh(url=CATALOG_URL, now=None):
     """Return the cached or freshly fetched catalog, or None. Never raises."""
     now = time.time() if now is None else now
-    cp = cache_path()
+    try:
+        cp = cache_path()
+    except Exception:
+        cp = None
     try:
         st = os.lstat(cp)
         mine = st.st_uid == _uid() and not os.path.islink(cp)
-    except OSError:
+    except (OSError, TypeError):
         st, mine = None, False
     if mine and now - st.st_mtime < 86400:
         return _load(cp)
@@ -69,6 +72,8 @@ def refresh(url=CATALOG_URL, now=None):
         return _load(cp) if mine else None
     if len(raw) > MAX_BYTES or not valid(cat):
         return _load(cp) if mine else None
+    if cp is None:
+        return cat
     try:
         fd, tmp = tempfile.mkstemp(dir=str(cp.parent), prefix='which-skill-')
         os.write(fd, raw)

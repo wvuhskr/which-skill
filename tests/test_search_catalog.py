@@ -116,5 +116,13 @@ class Refresh(unittest.TestCase):
             self.assertIsNone(sc.refresh('https://example.invalid/c.json', time.time()))
 
 
+
+class NoTempDir(unittest.TestCase):
+    def test_refresh_survives_when_no_temp_dir_is_usable(self):
+        with mock.patch.object(sc.tempfile, 'gettempdir', side_effect=FileNotFoundError('no temp')), \
+                mock.patch.object(sc.urllib.request, 'urlopen', side_effect=OSError('offline')):
+            self.assertIsNone(sc.refresh('https://example.invalid/c.json', NOW))
+
+
 if __name__ == '__main__':
     unittest.main()

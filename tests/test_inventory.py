@@ -254,5 +254,42 @@ class Shortlist(Base):
         skill(self.home / '.agents' / 'skills', 'b-two')
         self.assertEqual(inv.installed_names(self.proj, home=self.home, env=self.env), ['a-one', 'b-two'])
 
+
+class ClaudeExtras(Base):
+    def test_plugin_commands_are_listed(self):
+        ip = self.home / '.claude' / 'plugins' / 'cache' / 'm' / 'codex' / '1.0.0'
+        (ip / 'commands').mkdir(parents=True)
+        (ip / 'commands' / 'rescue.md').write_text('---\ndescription: Hand a stuck task to Codex.\n---\nbody\n')
+        reg = self.home / '.claude' / 'plugins' / 'installed_plugins.json'
+        reg.write_text(json.dumps({'version': 2, 'plugins': {'codex@m': [{'installPath': str(ip)}]}}))
+        (self.home / '.claude' / 'settings.json').write_text(json.dumps({'enabledPlugins': {'codex@m': True}}))
+        r = self.claude()[0]
+        self.assertEqual((r['name'], r['invocation'], r['source'], r['eligible']),
+                         ('codex:rescue', '/codex:rescue', 'plugin', True))
+        self.assertEqual(r['description'], 'Hand a stuck task to Codex.')
+
+    def _app_bundle(self, account, org, names, mtime):
+        b = self.tmp / 'app' / account / org
+        (b / '.claude-plugin').mkdir(parents=True)
+        (b / '.claude-plugin' / 'plugin.json').write_text(json.dumps({'name': 'anthropic-skills'}))
+        for n in names:
+            skill(b / 'skills', n)
+        os.utime(b, (mtime, mtime))
+        return b
+
+    def test_newest_desktop_app_bundle_is_listed(self):
+        self._app_bundle('acct1', 'orgA', ['docx-old'], 1000)
+        self._app_bundle('acct2', 'orgB', ['docx', 'pdf'], 2000)
+        self.env['WHICH_SKILL_CLAUDE_APP_DIR'] = str(self.tmp / 'app')
+        regs = {r['name']: r for r in self.claude()}
+        self.assertEqual(sorted(regs), ['anthropic-skills:docx', 'anthropic-skills:pdf'])
+        r = regs['anthropic-skills:docx']
+        self.assertEqual((r['source'], r['invocation'], r['eligible']), ('app', '/anthropic-skills:docx', True))
+
+    def test_missing_app_dir_is_fine(self):
+        self.env['WHICH_SKILL_CLAUDE_APP_DIR'] = str(self.tmp / 'nope')
+        self.assertEqual(self.claude(), [])
+
+
 if __name__ == '__main__':
     unittest.main()
