@@ -1,0 +1,94 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'skills' / 'which-skill' / 'scripts'))
+from builder import catalog
+from search_catalog import valid
+
+TODAY = '2026-11-30'
+
+
+def meta(repo, stars=100):
+    return {'repo': repo, 'owner': repo.split('/')[0], 'stars': stars, 'fork': False, 'archived': False,
+            'license': 'MIT', 'pushed_at': '2026-11-01T00:00:00Z', 'created_at': '2026-01-01T00:00:00Z',
+            'default_branch': 'main'}
+
+
+def ok(repo, n_skills=1, checked='2026-11-29', missing=0):
+    m = meta(repo)
+    return {'default_branch': 'main', 'pushed_at': m['pushed_at'], 'checked_commit': 'b' * 40,
+            'checked_on': checked, 'result': 'ok', 'missing_builds': missing, 'meta': m,
+            'skills': [{'path': 'skills/s%d/SKILL.md' % i, 'name': 's%d' % i, 'description': 'd'}
+                       for i in range(n_skills)]}
+
+
+class Project(unittest.TestCase):
+    def test_entries_scores_and_schema(self):
+        led = {'o/big': ok('o/big'), 'o/small': ok('o/small'), 'o/bad': {'result': 'rejected:no_valid_skill'}}
+        metas = {'o/big': meta('o/big', 5000), 'o/small': meta('o/small', 60)}
+        cat = catalog.project(led, metas, {}, TODAY, None, 'run1', True)
+        self.assertTrue(valid(cat))
+        self.assertEqual([s['repo'] for s in cat['skills']], ['o/big', 'o/small'])
+        s = cat['skills'][0]
+        self.assertEqual((s['stars'], s['checked_commit'], s['check_overdue'], s['flags']), (5000, 'b' * 40, False, []))
+        self.assertEqual(sorted(s), sorted(['repo', 'owner', 'path', 'name', 'description', 'stars', 'pushed_at',
+                                            'license', 'checked_commit', 'checked_on', 'check_overdue', 'score',
+                                            'deltas', 'flags']))
+        self.assertEqual(cat['repo_count'], 2)
+
+    def test_cap_overdue_missing_and_reentry_from_ledger(self):
+        led = {'o/%03d' % i: ok('o/%03d' % i, n_skills=3) for i in range(200)}
+        led['o/old'] = ok('o/old', checked='2026-10-01')
+        led['o/gone'] = ok('o/gone', missing=7)
+        cat = catalog.project(led, {}, {}, TODAY, None, 'r', True)
+        self.assertEqual(len(cat['skills']), 500)
+        cat = catalog.project({'o/old': led['o/old'], 'o/gone': led['o/gone']}, {}, {}, TODAY, None, 'r', True)
+        self.assertEqual([(s['repo'], s['check_overdue']) for s in cat['skills']], [('o/old', True)])
+
+    def test_archived_today_is_dropped(self):
+        m = dict(meta('o/r'), archived=True)
+        self.assertEqual(catalog.project({'o/r': ok('o/r')}, {'o/r': m}, {}, TODAY, None, 'r', True)['skills'], [])
+
+
+class Valves(unittest.TestCase):
+    def build(self, n, previous=None):
+        led = {'o/%03d' % i: ok('o/%03d' % i) for i in range(n)}
+        return catalog.project(led, {}, {}, TODAY, previous, 'r', True)
+
+    def test_bootstrap_then_high_water(self):
+        first = self.build(100)
+        self.assertEqual(catalog.valves(first, None, discovery_ok=True), 'bootstrap_needs_review')
+        self.assertIsNone(catalog.valves(first, None, discovery_ok=True, bootstrap=True))
+        self.assertEqual(first['high_water'], 100)
+        second = self.build(95, first)
+        self.assertIsNone(catalog.valves(second, first, discovery_ok=True))
+        self.assertEqual(second['high_water'], 100)
+        third = self.build(80, second)
+        self.assertEqual(catalog.valves(third, second, discovery_ok=True), 'shrink')
+        self.assertEqual(catalog.valves(second, first, discovery_ok=False), 'discovery_incomplete')
+
+    def test_accept_shrink_resets_and_next_build_passes(self):
+        first = self.build(100)
+        small = self.build(50, first)
+        self.assertIsNone(catalog.valves(small, first, discovery_ok=True, accept_shrink=True, today=TODAY))
+        self.assertEqual((small['high_water'], small['recent_counts']), (50, [50]))
+        self.assertEqual(small['high_water_reset']['old'], 100)
+        nxt = self.build(50, small)
+        self.assertIsNone(catalog.valves(nxt, small, discovery_ok=True))
+
+    def test_seed_catalog_counts_as_no_previous(self):
+        seed = json.loads((ROOT / 'skills' / 'which-skill' / 'catalog.json').read_text())
+        self.assertEqual(catalog.valves(self.build(10, seed), seed, discovery_ok=True), 'bootstrap_needs_review')
+
+    def test_size_cap(self):
+        cat = self.build(10)
+        cat['skills'][0]['description'] = 'x' * (catalog.MAX_BYTES + 1)
+        self.assertEqual(catalog.valves(cat, None, discovery_ok=True, bootstrap=True), 'too_large')
+
+
+if __name__ == '__main__':
+    unittest.main()
