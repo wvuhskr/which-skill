@@ -1,4 +1,5 @@
 """Minimal GitHub client with a hard request budget. Standard library only."""
+import http.client
 import json
 import time
 import urllib.error
@@ -7,6 +8,9 @@ import urllib.request
 
 API = 'https://api.github.com'
 UA = 'which-skill-catalog-builder (+https://github.com/wvuhskr/which-skill)'
+
+
+NET_ERRORS = (urllib.error.URLError, http.client.HTTPException, OSError, ValueError)
 
 
 class BudgetExhausted(Exception):
@@ -57,7 +61,7 @@ class GitHub:
                 data = json.loads(self._get(url)[0])
                 if not data.get('incomplete_results'):
                     return data
-            except (urllib.error.URLError, ValueError, OSError):
+            except NET_ERRORS:
                 pass
             self.sleep(10 * (attempt + 1))
         raise DiscoveryFailed('search failed or incomplete after retries: %s page %d' % (q, page))

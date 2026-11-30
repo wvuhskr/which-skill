@@ -50,6 +50,18 @@ class Client(unittest.TestCase):
         gh = GitHub('t', sleep=lambda s: None, opener=lambda req, timeout: next(calls))
         self.assertEqual(gh.search('topic:x', 1)['items'], [1])
 
+    def test_search_retries_on_cut_off_response(self):
+        import http.client
+        calls = iter([http.client.IncompleteRead(b'x', 5), Resp({'incomplete_results': False, 'items': [2]})])
+
+        def opener(req, timeout):
+            r = next(calls)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        gh = GitHub('t', sleep=lambda s: None, opener=opener)
+        self.assertEqual(gh.search('topic:x', 1)['items'], [2])
+
     def test_search_cap(self):
         gh = GitHub('t', search_cap=1, sleep=lambda s: None, opener=lambda req, timeout: Resp({'items': []}))
         gh.search('q', 1)

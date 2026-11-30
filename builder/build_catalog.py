@@ -10,13 +10,12 @@ import os
 import sys
 import tempfile
 import time
-import urllib.error
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from builder import catalog, ledger, stars  # noqa: E402
-from builder.gh import BudgetExhausted, DiscoveryFailed, GitHub  # noqa: E402
+from builder.gh import NET_ERRORS, BudgetExhausted, DiscoveryFailed, GitHub  # noqa: E402
 from builder.trending import BrokenPage, parse  # noqa: E402
 from builder.validate import validate_skill  # noqa: E402
 
@@ -69,7 +68,7 @@ def discover(gh, today):
 def add_trending(gh, metas, log):
     try:
         names = parse(gh.page('https://github.com/trending'))
-    except (BrokenPage, urllib.error.URLError, OSError, ValueError) as e:
+    except (BrokenPage,) + NET_ERRORS as e:
         log('trending unavailable: %s' % e)
         return False
     for name in names:
@@ -79,7 +78,7 @@ def add_trending(gh, metas, log):
             metas[name] = to_meta(gh.core('/repos/' + name))
         except BudgetExhausted:
             break
-        except (urllib.error.URLError, OSError, ValueError, KeyError):
+        except NET_ERRORS + (KeyError,):
             continue
     return True
 
@@ -142,7 +141,7 @@ def run(gh, repo_dir, today, run_id, force=False, accept_shrink=False, bootstrap
         except BudgetExhausted:
             budget_hit = True
             break
-        except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
+        except NET_ERRORS + (KeyError, TypeError) as e:
             errors += 1
             log('verify %s failed: %s' % (repo, e))
     _write(d / LEDGER, led)  # stage 1: progress is never thrown away
