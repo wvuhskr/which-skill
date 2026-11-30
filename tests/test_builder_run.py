@@ -1,0 +1,159 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from builder import build_catalog as bc
+from builder.gh import BudgetExhausted, DiscoveryFailed
+
+TODAY = '2026-11-30'
+SEED = (ROOT / 'skills' / 'which-skill' / 'catalog.json').read_text()
+
+
+def item(repo, stars=100):
+    return {'full_name': repo, 'owner': {'login': repo.split('/')[0]}, 'stargazers_count': stars, 'fork': False,
+            'archived': False, 'license': {'spdx_id': 'MIT'}, 'pushed_at': '2026-11-01T00:00:00Z',
+            'created_at': '2026-01-01T00:00:00Z', 'default_branch': 'main'}
+
+
+class FakeGitHub:
+    def __init__(self, repos, junk=(), cap=10000, fail_search=False):
+        self.repos, self.junk, self.cap, self.fail_search = repos, set(junk), cap, fail_search
+        self.core_calls, self.search_calls, self.verified = 0, 0, []
+
+    def search(self, q, page):
+        self.search_calls += 1
+        if self.fail_search:
+            raise DiscoveryFailed('incomplete_results')
+        items = [item(r) for r in sorted(self.repos)] if 'pushed:' not in q and 'agent-skills' in q and page == 1 else []
+        return {'total_count': len(items), 'incomplete_results': False, 'items': items}
+
+    def core(self, path, params=None):
+        if self.core_calls >= self.cap:
+            raise BudgetExhausted('cap')
+        self.core_calls += 1
+        parts = path.strip('/').split('/')
+        repo = '/'.join(parts[1:3])
+        if parts[3] == 'commits':
+            self.verified.append(repo)
+            return {'sha': 'c' * 40, 'commit': {'tree': {'sha': 't' * 40}}}
+        if parts[3] == 'git':
+            name = repo.split('/')[1]
+            return {'truncated': False, 'tree': [{'type': 'blob', 'path': 'skills/%s/SKILL.md' % name},
+                                                 {'type': 'blob', 'path': 'README.md'}]}
+        raise AssertionError(path)
+
+    def raw(self, repo, sha, path):
+        name = repo.split('/')[1]
+        if repo in self.junk:
+            return '# not a skill\n'
+        return '---\nname: %s\ndescription: Skill %s.\n---\n' % (name, name)
+
+    def page(self, url):
+        return '<div class="blankslate">none</div>'
+
+
+class Run(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name)
+        (self.dir / 'skills' / 'which-skill').mkdir(parents=True)
+        (self.dir / 'skills' / 'which-skill' / 'catalog.json').write_text(SEED)
+        self.repos = {'o/r%03d' % i for i in range(20)}
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def files(self):
+        out = {}
+        for p in (bc.CATALOG, bc.LEDGER, bc.HISTORY):
+            f = self.dir / p
+            out[p] = f.read_bytes() if f.exists() else None
+        return out
+
+    def run_bc(self, gh, today=TODAY, **kw):
+        return bc.run(gh, self.dir, today, 'run-' + today, log=lambda *a: None, sleep=lambda s: None, **kw)
+
+    def test_bootstrap_requires_flag_then_publishes(self):
+        code, summary = self.run_bc(FakeGitHub(self.repos))
+        self.assertEqual((code, summary['blocked']), (4, 'bootstrap_needs_review'))
+        self.assertIsNotNone(self.files()[bc.LEDGER])
+        self.assertEqual(self.files()[bc.CATALOG], SEED.encode())
+        gh = FakeGitHub(self.repos)
+        code, summary = self.run_bc(gh, bootstrap=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(gh.verified, [], 'ledger from the blocked run is reused, no re-verification')
+        cat = json.loads(self.files()[bc.CATALOG])
+        self.assertEqual(cat['repo_count'], 20)
+        self.assertEqual(cat['skills'][0]['checked_commit'], 'c' * 40)
+        self.assertIn('o/r000', json.loads(self.files()[bc.HISTORY]))
+
+    def test_incomplete_search_aborts_with_files_identical(self):
+        before = self.files()
+        code, summary = self.run_bc(FakeGitHub(self.repos, fail_search=True))
+        self.assertEqual(code, 1)
+        self.assertEqual(self.files(), before)
+
+    def test_junk_repos_rejected_and_not_rechecked(self):
+        gh = FakeGitHub(self.repos, junk={'o/r000'})
+        self.run_bc(gh, bootstrap=True)
+        led = json.loads(self.files()[bc.LEDGER])
+        self.assertEqual(led['o/r000']['result'], 'rejected:no_valid_skill')
+        gh2 = FakeGitHub(self.repos, junk={'o/r000'})
+        self.assertEqual(self.run_bc(gh2, today='2026-12-01')[0], 0)
+        self.assertEqual(gh2.verified, [])
+
+    def test_budget_exhaustion_saves_progress_publishes_nothing_and_retry_finishes(self):
+        self.run_bc(FakeGitHub(set(list(sorted(self.repos))[:10])), bootstrap=True)
+        before_cat = self.files()[bc.CATALOG]
+        gh = FakeGitHub(self.repos, cap=6)  # 3 repos verified (2 requests each)
+        code, summary = self.run_bc(gh, today='2026-12-01')
+        self.assertEqual((code, summary['blocked'], summary['verified']), (4, 'budget_exhausted', 3))
+        self.assertEqual(self.files()[bc.CATALOG], before_cat)
+        self.assertEqual(len(json.loads(self.files()[bc.LEDGER])), 13)
+        gh2 = FakeGitHub(self.repos)
+        code, summary = self.run_bc(gh2, today='2026-12-01', force=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(gh2.verified), 7, 'only the remaining work')
+
+    def test_shrink_blocks_publish_but_keeps_ledger(self):
+        self.run_bc(FakeGitHub(self.repos), bootstrap=True)
+        before_cat = self.files()[bc.CATALOG]
+        led = json.loads(self.files()[bc.LEDGER])
+        for r in list(sorted(self.repos))[:5]:  # 5 repos now archived -> drop 25%
+            led[r]['meta']['archived'] = True
+        (self.dir / bc.LEDGER).write_text(json.dumps(led))
+        gh = FakeGitHub(set(list(sorted(self.repos))[5:]))
+        for r in list(sorted(self.repos))[:5]:
+            gh.repos.add(r)
+        orig = gh.search
+
+        def search(q, page):
+            res = orig(q, page)
+            for it in res['items']:
+                if it['full_name'] in list(sorted(self.repos))[:5]:
+                    it['archived'] = True
+            return res
+        gh.search = search
+        code, summary = self.run_bc(gh, today='2026-12-01')
+        self.assertEqual((code, summary['blocked']), (4, 'shrink'))
+        self.assertEqual(self.files()[bc.CATALOG], before_cat)
+        code, _ = self.run_bc(gh, today='2026-12-01', force=True, accept_shrink=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(self.files()[bc.CATALOG])['high_water'], 15)
+
+    def test_already_built_today_and_force(self):
+        self.run_bc(FakeGitHub(self.repos), bootstrap=True)
+        self.assertEqual(self.run_bc(FakeGitHub(self.repos))[0], 3)
+        self.assertEqual(self.run_bc(FakeGitHub(self.repos), force=True)[0], 0)
+        cat = json.loads(self.files()[bc.CATALOG])
+        self.assertEqual(cat['recent_counts'], [20], 'forced same-day rebuild replaces, not appends')
+        hist = json.loads(self.files()[bc.HISTORY])
+        self.assertEqual(list(hist['o/r000']), [TODAY])
+
+
+if __name__ == '__main__':
+    unittest.main()
