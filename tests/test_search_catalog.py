@@ -65,8 +65,11 @@ class Report(unittest.TestCase):
         self.assertEqual([x['name'] for x in r['results']], ['pdf-merge', 'pdf-forms', 'pdf-old'])
         self.assertTrue(sc.report(cat(), 'pdf', [], 10, NOW + 5 * 86400)['stale'])
 
+    def test_bundled_catalog_is_valid(self):
+        self.assertTrue(sc.valid(json.loads((sc.SKILL_DIR / 'catalog.json').read_text())))
+
     def test_empty_catalog(self):
-        seed = json.loads((sc.SKILL_DIR / 'catalog.json').read_text())
+        seed = json.loads((FIXTURE.parent / 'seed-catalog.json').read_text())
         self.assertTrue(sc.valid(seed))
         r = sc.report(seed, 'pdf', [], 10, NOW)
         self.assertTrue(r['catalog_empty'])

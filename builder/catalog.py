@@ -6,11 +6,17 @@ from datetime import date
 from builder import ledger, stars
 
 MAX_SKILLS = 500
+MAX_PER_REPO = 15
 MAX_BYTES = 400000
 OVERDUE_DAYS = 45
 MISSING_LIMIT = 7
 KEYS = ('repo', 'owner', 'path', 'name', 'description', 'stars', 'pushed_at', 'license',
         'checked_commit', 'checked_on', 'check_overdue', 'score', 'deltas', 'flags')
+
+
+def dumps(cat):
+    """The exact bytes written to disk; the size valve measures this."""
+    return json.dumps(cat, separators=(',', ':'), sort_keys=True) + '\n'
 
 
 def _days(day, today):
@@ -41,7 +47,7 @@ def project(led, metas, history, today, previous, run_id, trending_ok):
                 'license': meta['license'], 'checked_commit': e['checked_commit'], 'checked_on': e['checked_on'],
                 'check_overdue': _days(e['checked_on'], today) > OVERDUE_DAYS, 'score': score(meta, d, today),
                 'deltas': d, 'flags': stars.flags(meta, d, today)}
-        for s in e['skills']:
+        for s in e['skills'][:MAX_PER_REPO]:
             skills.append(dict(base, path=s['path'], name=s['name'], description=s['description']))
     skills.sort(key=lambda s: (-s['score'], s['repo'], s['path']))
     skills = skills[:MAX_SKILLS]
@@ -65,7 +71,7 @@ def valves(new, previous, discovery_ok, accept_shrink=False, bootstrap=False, to
         return 'discovery_incomplete'
     if not _schema_ok(new):
         return 'schema'
-    if len(json.dumps(new).encode('utf-8')) > MAX_BYTES:
+    if len(dumps(new).encode('utf-8')) > MAX_BYTES:
         return 'too_large'
     if not previous or not previous.get('high_water'):
         return None if bootstrap else 'bootstrap_needs_review'

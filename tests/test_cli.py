@@ -43,7 +43,7 @@ class Cli(unittest.TestCase):
         self.assertEqual(out['project_dir'], str(proj))
         r = self.run_py(SKILL / 'scripts' / 'search_catalog.py', 'pdf', '--offline', cwd=proj)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertTrue(json.loads(r.stdout)['catalog_empty'])
+        self.assertIn('results', json.loads(r.stdout))
         self.assertFalse((proj / 'scripts' / 'PWNED').exists())
 
     def test_scripts_refuse_to_run_outside_the_skill_folder(self):

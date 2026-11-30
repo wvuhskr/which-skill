@@ -49,6 +49,14 @@ class Project(unittest.TestCase):
         cat = catalog.project({'o/old': led['o/old'], 'o/gone': led['o/gone']}, {}, {}, TODAY, None, 'r', True)
         self.assertEqual([(s['repo'], s['check_overdue']) for s in cat['skills']], [('o/old', True)])
 
+    def test_per_repo_cap_keeps_the_list_diverse(self):
+        led = {'o/huge': ok('o/huge', n_skills=40), 'o/small': ok('o/small', n_skills=2)}
+        cat = catalog.project(led, {'o/huge': meta('o/huge', 9000)}, {}, TODAY, None, 'r', True)
+        per = {}
+        for s in cat['skills']:
+            per[s['repo']] = per.get(s['repo'], 0) + 1
+        self.assertEqual(per, {'o/huge': catalog.MAX_PER_REPO, 'o/small': 2})
+
     def test_archived_today_is_dropped(self):
         m = dict(meta('o/r'), archived=True)
         self.assertEqual(catalog.project({'o/r': ok('o/r')}, {'o/r': m}, {}, TODAY, None, 'r', True)['skills'], [])
@@ -81,7 +89,7 @@ class Valves(unittest.TestCase):
         self.assertIsNone(catalog.valves(nxt, small, discovery_ok=True))
 
     def test_seed_catalog_counts_as_no_previous(self):
-        seed = json.loads((ROOT / 'skills' / 'which-skill' / 'catalog.json').read_text())
+        seed = json.loads((ROOT / 'tests' / 'fixtures' / 'seed-catalog.json').read_text())
         self.assertEqual(catalog.valves(self.build(10, seed), seed, discovery_ok=True), 'bootstrap_needs_review')
 
     def test_size_cap(self):

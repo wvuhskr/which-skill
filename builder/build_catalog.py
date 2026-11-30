@@ -34,13 +34,13 @@ def _load(path, default):
         return default
 
 
-def _write(path, data):
+def _write(path, data, text=None):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix='.tmp-')
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=1, sort_keys=True)
-        f.write('\n')
+        f.write(text if text is not None else json.dumps(data, indent=1, sort_keys=True) + '\n')
+    os.chmod(tmp, 0o644)
     os.replace(tmp, path)
 
 
@@ -98,7 +98,11 @@ def verify(gh, meta, today):
     skills = []
     for p in paths:
         folder = p.split('/')[-2] if '/' in p else repo.split('/')[1]
-        rec, _ = validate_skill(gh.raw(repo, sha, p), folder)
+        try:
+            text = gh.raw(repo, sha, p)
+        except ValueError:  # oversized file: skip just this one
+            continue
+        rec, _ = validate_skill(text, folder)
         if rec:
             skills.append(dict(rec, path=p))
     return dict(entry, result='ok', skills=skills) if skills else dict(entry, result='rejected:no_valid_skill')
@@ -169,7 +173,7 @@ def run(gh, repo_dir, today, run_id, force=False, accept_shrink=False, bootstrap
         summary['blocked'] = reason
         return 4, summary
     _write(d / HISTORY, history)  # stage 2
-    _write(d / CATALOG, new)
+    _write(d / CATALOG, new, catalog.dumps(new))
     return 0, summary
 
 

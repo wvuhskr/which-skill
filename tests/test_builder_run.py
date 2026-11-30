@@ -10,7 +10,7 @@ from builder import build_catalog as bc
 from builder.gh import BudgetExhausted, DiscoveryFailed
 
 TODAY = '2026-11-30'
-SEED = (ROOT / 'skills' / 'which-skill' / 'catalog.json').read_text()
+SEED = (ROOT / 'tests' / 'fixtures' / 'seed-catalog.json').read_text()
 
 
 def item(repo, stars=100):
@@ -90,6 +90,25 @@ class Run(unittest.TestCase):
         self.assertEqual(cat['repo_count'], 20)
         self.assertEqual(cat['skills'][0]['checked_commit'], 'c' * 40)
         self.assertIn('o/r000', json.loads(self.files()[bc.HISTORY]))
+
+    def test_catalog_on_disk_is_exactly_what_the_size_valve_measured(self):
+        self.run_bc(FakeGitHub(self.repos), bootstrap=True)
+        from builder import catalog
+        raw = self.files()[bc.CATALOG]
+        self.assertEqual(raw, catalog.dumps(json.loads(raw)).encode())
+
+    def test_oversized_skill_file_skips_only_that_file(self):
+        gh = FakeGitHub(self.repos)
+        orig = gh.raw
+
+        def raw(repo, sha, path):
+            if repo == 'o/r000':
+                raise ValueError('SKILL.md too large')
+            return orig(repo, sha, path)
+        gh.raw = raw
+        code, summary = self.run_bc(gh, bootstrap=True)
+        self.assertEqual(summary['errors'], 0)
+        self.assertEqual(json.loads(self.files()[bc.LEDGER])['o/r000']['result'], 'rejected:no_valid_skill')
 
     def test_incomplete_search_aborts_with_files_identical(self):
         before = self.files()
