@@ -1,0 +1,82 @@
+name: catalog
+
+on:
+  schedule:
+    - cron: '17 5,11,17 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if today's catalog exists
+        type: boolean
+        default: false
+      accept_shrink:
+        description: Accept a drop of more than 10% and reset the high-water mark
+        type: boolean
+        default: false
+      bootstrap:
+        description: First build (review the result before relying on it)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Build catalog
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force }}
+          ACCEPT_SHRINK: ${{ inputs.accept_shrink }}
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+        run: |
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          args=()
+          [ "$FORCE" = "true" ] && args+=(--force)
+          [ "$ACCEPT_SHRINK" = "true" ] && args+=(--accept-shrink)
+          [ "$BOOTSTRAP" = "true" ] && args+=(--bootstrap)
+          set +e
+          python builder/build_catalog.py "${args[@]}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Save progress, then publish
+        env:
+          CODE: ${{ steps.build.outputs.code }}
+          BASE: ${{ steps.build.outputs.base }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "$CODE" = "3" ]; then echo "Already built today."; exit 0; fi
+          if [ "$CODE" = "1" ]; then echo "Aborted; nothing written."; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          progress="$BASE"
+          git add data/checks.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: check ledger $(date -u +%F)"
+            builder/push_guard.sh "$BASE" "$BRANCH"
+            progress=$(git rev-parse HEAD)
+          fi
+          if [ "$CODE" = "0" ]; then
+            git add skills/which-skill/catalog.json data/stars-history.json
+            git commit -m "catalog: $(date -u +%F)"
+            builder/push_guard.sh "$progress" "$BRANCH"
+          else
+            echo "Publish blocked (see job summary). Ledger progress saved."
+            exit 1
+          fi
