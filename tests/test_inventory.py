@@ -126,5 +126,103 @@ class ClaudeInventory(Base):
         self.assertEqual(len(self.claude()), 1)
 
 
+
+class CodexInventory(Base):
+    def codex(self):
+        return inv.finalize(inv.codex_regs(self.home, self.proj, self.env, self.warnings), 'codex')
+
+    def test_roots_and_invocation(self):
+        skill(self.home / '.agents' / 'skills', 'one')
+        skill(self.home / '.codex' / 'skills' / '.system', 'skill-creator')
+        skill(self.proj / '.agents' / 'skills', 'two')
+        skill(self.proj / '.codex' / 'skills' / 'nested' / 'deeper', 'three')
+        skill(self.tmp / 'etc-codex', 'four')
+        regs = {r['name']: r for r in self.codex()}
+        self.assertEqual(sorted(regs), ['four', 'one', 'skill-creator', 'three', 'two'])
+        self.assertEqual(regs['one']['invocation'], '$one')
+        self.assertEqual(regs['skill-creator']['source'], 'system')
+        self.assertEqual(regs['two']['source'], 'project')
+        self.assertTrue(all(r['enabled'] is True for r in regs.values()))
+
+    def test_codex_home_env_override(self):
+        skill(self.tmp / 'ch' / 'skills', 'moved')
+        self.env['CODEX_HOME'] = str(self.tmp / 'ch')
+        self.assertEqual([r['name'] for r in self.codex()], ['moved'])
+
+    def test_empty_description_is_dropped_with_warning(self):
+        skill(self.home / '.agents' / 'skills', 'empty', desc='')
+        self.assertEqual(self.codex(), [])
+        self.assertEqual(len(self.warnings), 1)
+
+    def test_same_name_two_places_is_ambiguous(self):
+        skill(self.home / '.agents' / 'skills', 'dup')
+        skill(self.home / '.codex' / 'skills', 'dup')
+        regs = self.codex()
+        self.assertEqual(len(regs), 2)
+        self.assertTrue(all(r['ambiguous_name'] and not r['eligible'] for r in regs))
+
+    def test_disabled_skill_by_path(self):
+        md = skill(self.home / '.agents' / 'skills', 'quiet')
+        skill(self.home / '.agents' / 'skills', 'loud')
+        (self.home / '.codex').mkdir(exist_ok=True)
+        (self.home / '.codex' / 'config.toml').write_text(
+            'model = "x"\n\n[[skills.config]]\npath = "%s"\nenabled = false\n' % md.parent)
+        regs = {r['name']: r for r in self.codex()}
+        self.assertFalse(regs['quiet']['enabled'])
+        self.assertTrue(regs['loud']['enabled'])
+
+    def test_plugin_needs_explicit_enable(self):
+        cache = self.home / '.codex' / 'plugins' / 'cache' / 'mkt'
+        skill(cache / 'on' / '1.0.0' / 'skills', 'helper')
+        skill(cache / 'on' / '0.9.0' / 'skills', 'old-helper')
+        skill(cache / 'off' / '1.0.0' / 'skills', 'helper')
+        (self.home / '.codex' / 'config.toml').write_text('[plugins."on@mkt"]\nenabled = true\n')
+        regs = {r['name']: r for r in self.codex()}
+        self.assertEqual(sorted(regs), ['off:helper', 'on:helper'])
+        self.assertTrue(regs['on:helper']['enabled'])
+        self.assertFalse(regs['off:helper']['enabled'])
+
+    @unittest.skipUnless(sys.version_info >= (3, 11), 'tomllib only')
+    def test_unparseable_config_means_unknown(self):
+        skill(self.home / '.agents' / 'skills', 'one')
+        (self.home / '.codex').mkdir(exist_ok=True)
+        (self.home / '.codex' / 'config.toml').write_text('this is = = not toml [[[\n')
+        r = self.codex()[0]
+        self.assertEqual(r['enabled'], 'unknown')
+        self.assertFalse(r['eligible'])
+        self.assertEqual(len(self.warnings), 1)
+
+    def test_toml_fallback_reads_the_two_table_shapes(self):
+        entries, plugins = inv._toml_fallback(
+            'model = "x"\n[[skills.config]]\npath = "/a/b"\nenabled = false  # off\n'
+            '[[skills.config]]\nname = "c"\nenabled = true\n'
+            '[other]\nenabled = false\n[plugins."p@m"]\nenabled = true\n')
+        self.assertEqual(entries, [{'path': '/a/b', 'enabled': False}, {'name': 'c', 'enabled': True}])
+        self.assertEqual(plugins, {'p@m': True})
+
+
+class CrossTool(Base):
+    def test_one_skill_linked_into_both_tools_gives_two_registrations(self):
+        real = skill(self.tmp / 'store', 'shared').parent
+        for d in (self.home / '.claude' / 'skills', self.home / '.agents' / 'skills'):
+            d.mkdir(parents=True)
+            os.symlink(real, d / 'shared')
+        out = inv.inventory('claude', self.proj, home=self.home, env=self.env)
+        regs = {r['tool']: r for r in out['registrations']}
+        self.assertEqual(sorted(regs), ['claude', 'codex'])
+        self.assertTrue(regs['claude']['eligible'])
+        self.assertFalse(regs['codex']['eligible'])
+        self.assertEqual(regs['codex']['invocation'], '$shared')
+        out = inv.inventory('codex', self.proj, home=self.home, env=self.env)
+        regs = {r['tool']: r for r in out['registrations']}
+        self.assertFalse(regs['claude']['eligible'])
+        self.assertTrue(regs['codex']['eligible'])
+
+    def test_output_shape(self):
+        out = inv.inventory('claude', self.proj, home=self.home, env=self.env)
+        self.assertEqual(sorted(out), ['project_dir', 'registrations', 'tool', 'warnings'])
+        self.assertEqual(out['project_dir'], str(self.proj))
+        json.dumps(out)
+
 if __name__ == '__main__':
     unittest.main()

@@ -152,3 +152,122 @@ def finalize(regs, tool):
     for r in out:
         r['eligible'] = r['enabled'] is True and not r['shadowed_by'] and not r['ambiguous_name']
     return out
+
+
+_HDR = re.compile(r'^\s*(\[\[?)\s*(.+?)\s*\]\]?\s*(#.*)?$')
+_KV = re.compile(r'^\s*([A-Za-z_][\w-]*)\s*=\s*(.+?)\s*(#.*)?$')
+
+
+def _toml_fallback(text):
+    """Python < 3.11: read only [[skills.config]] and [plugins."x"] tables. Line-based."""
+    entries, plugins, cur = [], {}, None
+    for line in text.splitlines():
+        h = _HDR.match(line)
+        if h:
+            name = h.group(2)
+            if h.group(1) == '[[' and name == 'skills.config':
+                cur = {}
+                entries.append(cur)
+            elif h.group(1) == '[' and name.startswith('plugins.'):
+                cur = {}
+                plugins[name[len('plugins.'):].strip('"\'')] = cur
+            else:
+                cur = None
+            continue
+        kv = _KV.match(line)
+        if kv and cur is not None:
+            v = kv.group(2)
+            cur[kv.group(1)] = True if v == 'true' else False if v == 'false' else v.strip('"\'')
+    return entries, {k: v.get('enabled') for k, v in plugins.items()}
+
+
+def codex_config(path):
+    """Return (disabled_paths, disabled_names, plugin_states, ok).
+
+    ok is None when there is no config file (Codex defaults apply), False when it
+    exists but cannot be parsed, True otherwise.
+    """
+    text = _read(path)
+    if text is None:
+        return set(), set(), {}, None
+    try:
+        import tomllib
+        data = tomllib.loads(text)
+        entries = (data.get('skills') or {}).get('config') or []
+        plugins = {k: v.get('enabled') for k, v in (data.get('plugins') or {}).items() if isinstance(v, dict)}
+    except ImportError:
+        entries, plugins = _toml_fallback(text)
+    except Exception:
+        return set(), set(), {}, False
+    off = [e for e in entries if isinstance(e, dict) and e.get('enabled') is False]
+    paths = {str(Path(os.path.expanduser(str(e['path']))).resolve()) for e in off if e.get('path')}
+    names = {str(e['name']) for e in off if e.get('name')}
+    return paths, names, plugins, True
+
+
+def codex_regs(home, project_dir, env, warnings):
+    regs, chain = [], project_chain(project_dir)
+    ch = Path(env.get('CODEX_HOME') or home / '.codex')
+    dpaths, dnames, plugin_states, ok = codex_config(ch / 'config.toml')
+    if ok is False:
+        warnings.append('could not parse %s; Codex on/off state is unknown' % (ch / 'config.toml'))
+
+    def add(root, source, prefix='', enabled=None):
+        for md in find_skills(root, 6):
+            r = record(md, 'codex', source, warnings, prefix)
+            if not r:
+                continue
+            if enabled is not None:
+                r['enabled'] = enabled
+            elif ok is False:
+                r['enabled'] = 'unknown'
+            else:
+                rp = Path(r['realpath'])
+                r['enabled'] = not (str(rp) in dpaths or str(rp.parent) in dpaths or r['name'] in dnames)
+            regs.append(r)
+
+    add(home / '.agents' / 'skills', 'personal')
+    add(ch / 'skills', 'personal')
+    add(ch / 'skills' / '.system', 'system')
+    for q in chain:
+        add(q / '.agents' / 'skills', 'project')
+        add(q / '.codex' / 'skills', 'project')
+    add(Path(env.get('WHICH_SKILL_ETC_CODEX') or '/etc/codex/skills'), 'system')
+    cache = ch / 'plugins' / 'cache'
+    if cache.is_dir():
+        for market in sorted(p for p in cache.iterdir() if p.is_dir()):
+            for plugin in sorted(p for p in market.iterdir() if p.is_dir()):
+                versions = sorted(p for p in plugin.iterdir() if p.is_dir())
+                if not versions:
+                    continue
+                state = plugin_states.get('%s@%s' % (plugin.name, market.name))
+                add(versions[-1] / 'skills', 'plugin', plugin.name + ':',
+                    'unknown' if ok is False else state is True)
+    return regs
+
+
+def inventory(tool, project_dir, home=None, env=None):
+    home = Path(home) if home else Path.home()
+    env = os.environ if env is None else env
+    warnings, regs = [], []
+    for t, fn in (('claude', claude_regs), ('codex', codex_regs)):
+        regs += finalize(fn(home, project_dir, env, warnings), t)
+    for r in regs:
+        r['eligible'] = r['eligible'] and r['tool'] == tool
+    return {'tool': tool, 'project_dir': str(Path(project_dir).resolve()),
+            'registrations': regs, 'warnings': warnings}
+
+
+def main():
+    guard()
+    ap = argparse.ArgumentParser(description='List installed Agent Skills for Claude Code and Codex.')
+    ap.add_argument('--tool', required=True, choices=['claude', 'codex'], help='the tool you are running in')
+    ap.add_argument('--project-dir', required=True, help="the user's working folder")
+    ap.add_argument('--json', action='store_true', help='accepted for clarity; output is always JSON')
+    args = ap.parse_args()
+    json.dump(inventory(args.tool, args.project_dir), sys.stdout)
+    sys.stdout.write('\n')
+
+
+if __name__ == '__main__':
+    main()
