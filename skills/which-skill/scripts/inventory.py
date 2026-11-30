@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""List installed Agent Skills for Claude Code and Codex. Standard library only."""
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import guard, parse_frontmatter
+
+CLAUDE_ORDER = {'personal': 0, 'synced': 1, 'project': 2, 'command': 3, 'plugin': 4}
+
+
+def _read(path):
+    try:
+        return Path(path).read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return None
+
+
+def _json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def record(md, tool, source, warnings, prefix='', enabled=True):
+    """Build one registration dict from a SKILL.md (or legacy command .md). None if unusable."""
+    text = _read(md)
+    if text is None:
+        warnings.append('unreadable: %s' % md)
+        return None
+    fields, err = parse_frontmatter(text)
+    if err and source != 'command':
+        warnings.append('%s: %s' % (md, err))
+    name = fields.get('name') or (md.parent.name if md.name == 'SKILL.md' else md.stem)
+    desc = fields.get('description', '')
+    if fields.get('when_to_use'):
+        desc = (desc + ' ' + fields['when_to_use']).strip()
+    if tool == 'codex' and (err or not desc):
+        warnings.append('%s: Codex would not load this skill (no header or empty description)' % md)
+        return None
+    full = prefix + name
+    return {'name': full, 'description': desc, 'source': source, 'tool': tool,
+            'invocation': ('/' if tool == 'claude' else '$') + full,
+            'path': str(md), 'realpath': str(md.resolve()), 'enabled': enabled,
+            'shadowed_by': None, 'ambiguous_name': False}
+
+
+def find_skills(root, max_depth):
+    """Yield SKILL.md paths under root. Stops descending at a skill; skips dot-folders."""
+    root = Path(root)
+    if not root.is_dir():
+        return
+    stack = [(root, 0)]
+    while stack:
+        d, depth = stack.pop()
+        md = d / 'SKILL.md'
+        if depth > 0 and md.is_file():
+            yield md
+            continue
+        if depth >= max_depth:
+            continue
+        try:
+            kids = sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith('.'))
+        except OSError:
+            continue
+        stack.extend((k, depth + 1) for k in reversed(kids))
+
+
+def project_chain(project_dir):
+    """Project dir and its parents up to the repo root (folder holding .git), nearest first."""
+    p = Path(project_dir).resolve()
+    chain = []
+    for q in [p] + list(p.parents):
+        chain.append(q)
+        if (q / '.git').exists():
+            return chain
+    return [p]
+
+
+def claude_enabled_plugins(home, chain):
+    merged = {}
+    files = [home / '.claude' / 'settings.json']
+    for q in reversed(chain):
+        files += [q / '.claude' / 'settings.json', q / '.claude' / 'settings.local.json']
+    for f in files:
+        data = _json(f)
+        if isinstance(data, dict) and isinstance(data.get('enabledPlugins'), dict):
+            merged.update(data['enabledPlugins'])
+    return merged
+
+
+def claude_regs(home, project_dir, env, warnings):
+    regs, chain = [], project_chain(project_dir)
+    base = home / '.claude'
+    for md in find_skills(base / 'skills', 1):
+        regs.append(record(md, 'claude', 'personal', warnings))
+    for md in find_skills(base / 'skills' / 'synced', 1):
+        regs.append(record(md, 'claude', 'synced', warnings))
+    for q in chain:
+        for md in find_skills(q / '.claude' / 'skills', 1):
+            regs.append(record(md, 'claude', 'project', warnings))
+    for d in [base / 'commands'] + [q / '.claude' / 'commands' for q in chain]:
+        if d.is_dir():
+            for md in sorted(d.glob('*.md')):
+                regs.append(record(md, 'claude', 'command', warnings))
+    proot = Path(env.get('CLAUDE_CODE_PLUGIN_CACHE_DIR') or base / 'plugins')
+    installed = _json(proot / 'installed_plugins.json')
+    plugins = installed.get('plugins', {}) if isinstance(installed, dict) else {}
+    states = claude_enabled_plugins(home, chain)
+    for pid, entries in sorted(plugins.items()):
+        if isinstance(entries, dict):
+            entries = [entries]
+        state = states.get(pid)
+        enabled = state if isinstance(state, bool) else 'unknown'
+        for e in entries or []:
+            ip = Path(str(e.get('installPath', '')))
+            if not ip.is_dir() or (ip / '.orphaned_at').exists():
+                continue
+            mds = list(find_skills(ip / 'skills', 1))
+            if (ip / 'SKILL.md').is_file():
+                mds.append(ip / 'SKILL.md')
+            for md in mds:
+                regs.append(record(md, 'claude', 'plugin', warnings, pid.split('@')[0] + ':', enabled))
+    return [r for r in regs if r]
+
+
+def finalize(regs, tool):
+    """Collapse duplicate realpaths, mark shadowing (Claude) or ambiguity (Codex), set eligible."""
+    seen, out = set(), []
+    for r in regs:
+        if r['realpath'] not in seen:
+            seen.add(r['realpath'])
+            out.append(r)
+    by_name = {}
+    for r in out:
+        by_name.setdefault(r['name'], []).append(r)
+    for group in by_name.values():
+        if len(group) < 2:
+            continue
+        if tool == 'claude':
+            group.sort(key=lambda r: CLAUDE_ORDER[r['source']])
+            for r in group[1:]:
+                r['shadowed_by'] = group[0]['path']
+        else:
+            for r in group:
+                r['ambiguous_name'] = True
+    for r in out:
+        r['eligible'] = r['enabled'] is True and not r['shadowed_by'] and not r['ambiguous_name']
+    return out
