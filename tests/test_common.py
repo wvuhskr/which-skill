@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills' / 'which-skill' / 'scripts'))
-from common import parse_frontmatter
+from common import match_score, parse_frontmatter, tokens
 
 
 class ParseFrontmatter(unittest.TestCase):
@@ -41,6 +41,16 @@ class ParseFrontmatter(unittest.TestCase):
 
     def test_unclosed_frontmatter(self):
         self.assertEqual(parse_frontmatter('---\nname: x\n'), ({}, 'frontmatter not closed'))
+
+
+
+class Tokens(unittest.TestCase):
+    def test_stopwords_short_words_and_endings(self):
+        self.assertEqual(tokens('Help me fix the failing tests in my files'), ['fix', 'fail', 'test', 'file'])
+
+    def test_stem_matches_related_word_forms(self):
+        self.assertGreater(match_score(tokens('failing'), 'debugging', 'Use on any test failure.'), 0)
+        self.assertEqual(match_score(tokens('merges'), 'pdf', 'Merge PDF files.'), 1)
 
 
 if __name__ == '__main__':

@@ -4,6 +4,29 @@ import sys
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
+STOP = set('the and for with that this from into your you are was how what when want need help make use '
+           'using get can some any all not but have has its out our their them then than'.split())
+
+
+def tokens(query):
+    """Lowercase keywords from a task description, minus short words and stopwords."""
+    out = []
+    for t in re.findall(r'[a-z0-9]+', query.lower()):
+        if len(t) <= 2 or t in STOP:
+            continue
+        for suffix in ('ing', 'ed', 'es', 's'):
+            if t.endswith(suffix) and len(t) - len(suffix) >= 4:
+                t = t[:-len(suffix)]
+                break
+        out.append(t)
+    return out
+
+
+def match_score(toks, name, desc):
+    name, desc = name.lower(), desc.lower()
+    return sum(3 if t in name else 1 if t in desc else 0 for t in toks)
+
+
 _KEY = re.compile(r'^([A-Za-z_][\w-]*):\s*(.*)$')
 
 

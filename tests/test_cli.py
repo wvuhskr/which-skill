@@ -62,5 +62,19 @@ class Cli(unittest.TestCase):
         self.assertEqual([x['name'] for x in json.loads(r.stdout)['results']], ['pdf-merge', 'pdf-old'])
 
 
+    def test_inventory_cli_query_mode_is_small(self):
+        r = self.run_py(SKILL / 'scripts' / 'inventory.py', '--tool', 'claude', '--project-dir', str(self.tmp),
+                        '--query', 'merge pdf')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('matches', json.loads(r.stdout))
+
+    def test_search_cli_exclude_installed_reads_inventory(self):
+        r = self.run_py(SKILL / 'scripts' / 'search_catalog.py', 'merge pdf', '--catalog',
+                        str(ROOT / 'tests' / 'fixtures' / 'catalog.json'), '--exclude-installed',
+                        '--project-dir', str(self.tmp))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('pdf-merge', [x['name'] for x in json.loads(r.stdout)['results']])
+
+
 if __name__ == '__main__':
     unittest.main()

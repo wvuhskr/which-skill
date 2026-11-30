@@ -8,8 +8,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import guard, parse_frontmatter
+from common import guard, match_score, parse_frontmatter, tokens
 
+DESC_LIMIT = 400
 CLAUDE_ORDER = {'personal': 0, 'synced': 1, 'project': 2, 'command': 3, 'plugin': 4}
 
 
@@ -258,14 +259,52 @@ def inventory(tool, project_dir, home=None, env=None):
             'registrations': regs, 'warnings': warnings}
 
 
+def _compact(r):
+    d = r['description']
+    return {'name': r['name'], 'description': d if len(d) <= DESC_LIMIT else d[:DESC_LIMIT] + '...',
+            'source': r['source'], 'invocation': r['invocation'], 'path': r['path'], 'enabled': r['enabled'],
+            'eligible': r['eligible'], 'shadowed_by': r['shadowed_by'], 'ambiguous_name': r['ambiguous_name']}
+
+
+def shortlist(out, query, top=40):
+    """Keep output small: ranked keyword matches in full, every other eligible skill by name only."""
+    toks, tool = tokens(query), out['tool']
+    regs = out['registrations']
+
+    def ranked(rs, n):
+        scored = [(match_score(toks, r['name'], r['description']), r) for r in rs]
+        scored = [x for x in scored if x[0] > 0]
+        scored.sort(key=lambda x: (-x[0], not x[1]['eligible'], x[1]['name']))
+        return [r for _, r in scored[:n]]
+
+    active = [r for r in regs if r['tool'] == tool]
+    matches = ranked(active, top)
+    picked = {id(r) for r in matches}
+    return {'tool': tool, 'project_dir': out['project_dir'], 'warnings': out['warnings'],
+            'counts': {'claude': sum(r['tool'] == 'claude' for r in regs),
+                       'codex': sum(r['tool'] == 'codex' for r in regs),
+                       'eligible': sum(r['eligible'] for r in active)},
+            'matches': [_compact(r) for r in matches],
+            'other_tool_matches': [_compact(r) for r in ranked([r for r in regs if r['tool'] != tool], 5)],
+            'eligible_names': sorted({r['name'] for r in active if r['eligible'] and id(r) not in picked})}
+
+
+def installed_names(project_dir, home=None, env=None):
+    """Every skill name installed in either tool, for leaving them out of public suggestions."""
+    return sorted({r['name'] for r in inventory('claude', project_dir, home, env)['registrations']})
+
+
 def main():
     guard()
     ap = argparse.ArgumentParser(description='List installed Agent Skills for Claude Code and Codex.')
     ap.add_argument('--tool', required=True, choices=['claude', 'codex'], help='the tool you are running in')
     ap.add_argument('--project-dir', required=True, help="the user's working folder")
     ap.add_argument('--json', action='store_true', help='accepted for clarity; output is always JSON')
+    ap.add_argument('--query', help='task keywords; returns a short ranked list instead of everything')
+    ap.add_argument('--top', type=int, default=40, help='how many matches to return with --query')
     args = ap.parse_args()
-    json.dump(inventory(args.tool, args.project_dir), sys.stdout)
+    out = inventory(args.tool, args.project_dir)
+    json.dump(shortlist(out, args.query, args.top) if args.query else out, sys.stdout)
     sys.stdout.write('\n')
 
 

@@ -24,31 +24,38 @@ If the user gave a task with the request, use it. If not, ask one question: "Wha
 
 `SKILL_DIR` is the folder that contains this SKILL.md: the base directory shown when this skill was loaded (Claude Code also sets `${CLAUDE_SKILL_DIR}`; in Codex it is the folder of the skill path shown in the skills list). `TOOL` is `claude` if you are running in Claude Code, `codex` if you are running in Codex.
 
+Write `KEYWORDS`: 6 to 12 plain words for the task, including synonyms and the general kind of work (for "my test keeps failing": `test failing failure bug debug error fix root cause`).
+
 ```bash
-python3 "<SKILL_DIR>/scripts/inventory.py" --json --tool <TOOL> --project-dir "$PWD"
+python3 "<SKILL_DIR>/scripts/inventory.py" --tool <TOOL> --project-dir "$PWD" --query "<KEYWORDS>"
 ```
 
-The output has `registrations` (one per tool and skill) and `warnings`. Each registration has `name`, `description`, `source` (personal, synced, project, command, plugin, system), `tool`, `invocation`, `path`, `enabled` (true, false, or "unknown"), `shadowed_by`, `ambiguous_name`, and `eligible`.
+The output has:
+
+- `matches`: up to 40 installed skills for this tool that share words with the task, best first, each with `name`, `description` (trimmed), `source` (personal, synced, project, command, plugin, system), `invocation`, `path`, `enabled` (true, false, or "unknown"), `shadowed_by`, `ambiguous_name`, and `eligible`.
+- `eligible_names`: every other usable skill for this tool, name only. Scan it too: a skill can fit even when it shares no words with the task.
+- `other_tool_matches`: close matches installed only in the other tool.
+- `counts` and `warnings`.
 
 If `python3` is not available, tell the user plainly that the installed-skill check could not run and stop; do not guess from memory.
 
 ## Step 3: Choose from installed skills
 
-1. From registrations with `"eligible": true`, shortlist up to 5 whose name and description fit the task.
-2. Read the full file at `path` for each shortlisted skill (hard rule 1 applies) and judge real fit: does the skill actually do this task, and is the task inside what it says it is for?
+1. Shortlist up to 5 skills that fit the task: from `matches` with `"eligible": true`, plus any name in `eligible_names` that looks like a fit.
+2. Read the full file for each shortlisted skill (hard rule 1 applies) and judge real fit: does it actually do this task, and is the task inside what it says it is for? For a skill picked from `eligible_names`, rerun Step 2 with its name as the query to get its `path` and `invocation`.
 3. Choose one best pick and up to two backups. A backup must be a real alternative the user might prefer in some case, not filler. Zero backups is fine.
 4. If nothing eligible fits, say so plainly. Do not force a match.
-5. Among registrations that are NOT eligible, note up to two that would have fit, with the reason: `enabled` is false or "unknown", `ambiguous_name` is true, `shadowed_by` is set, or it belongs to the other tool.
+5. Note up to two skills that would have fit but are NOT eligible, with the reason: `enabled` is false or "unknown", `ambiguous_name` is true, `shadowed_by` is set, or it is in `other_tool_matches`.
 
 ## Step 4: Look for popular public skills
 
-Pick 3 to 6 plain keywords from the task. Pass the names of all installed skills (any tool) to `--exclude`.
+Use 3 to 6 of your keywords.
 
 ```bash
-python3 "<SKILL_DIR>/scripts/search_catalog.py" "<keywords>" --exclude <installed names> --limit 10
+python3 "<SKILL_DIR>/scripts/search_catalog.py" "<keywords>" --exclude-installed --project-dir "$PWD" --limit 10
 ```
 
-The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose at most two results that clearly fit the task. Zero is fine, and zero is correct when `results` is empty. This step makes one anonymous download of the public catalog at most once a day; nothing about the user or the task is sent.
+`--exclude-installed` leaves out every skill already installed in either tool. The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose at most two results that clearly fit the task. Zero is fine, and zero is correct when `results` is empty. This step downloads the public list anonymously at most once a day; nothing about the user or the task is sent.
 
 ## Step 5: Answer
 

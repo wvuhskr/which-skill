@@ -224,5 +224,35 @@ class CrossTool(Base):
         self.assertEqual(out['project_dir'], str(self.proj))
         json.dumps(out)
 
+
+class Shortlist(Base):
+    def test_query_returns_ranked_matches_and_names_only_for_the_rest(self):
+        skill(self.home / '.claude' / 'skills', 'pdf-merge', 'Merge PDF files.')
+        skill(self.home / '.claude' / 'skills', 'spreadsheet', 'Edit spreadsheets.')
+        skill(self.home / '.claude' / 'skills', 'deploy', 'Ship the app. ' + 'x' * 900)
+        skill(self.home / '.agents' / 'skills', 'pdf-codex', 'Merge PDF files in Codex.')
+        out = inv.inventory('claude', self.proj, home=self.home, env=self.env)
+        short = inv.shortlist(out, 'merge my pdf files', top=40)
+        self.assertEqual([r['name'] for r in short['matches']], ['pdf-merge'])
+        self.assertEqual([r['name'] for r in short['other_tool_matches']], ['pdf-codex'])
+        self.assertEqual(short['eligible_names'], ['deploy', 'spreadsheet'])
+        self.assertEqual(short['counts'], {'claude': 3, 'codex': 1, 'eligible': 3})
+        self.assertEqual(sorted(short), ['counts', 'eligible_names', 'matches', 'other_tool_matches',
+                                         'project_dir', 'tool', 'warnings'])
+
+    def test_descriptions_are_trimmed_and_ineligible_matches_rank_after_eligible(self):
+        skill(self.home / '.claude' / 'skills', 'deploy', 'Deploy the app. ' + 'x' * 900)
+        skill(self.proj / '.claude' / 'skills', 'deploy', 'Deploy the app too.')
+        skill(self.home / '.claude' / 'skills', 'deploy-docs', 'Deploy docs.')
+        out = inv.inventory('claude', self.proj, home=self.home, env=self.env)
+        short = inv.shortlist(out, 'deploy', top=2)
+        self.assertEqual([(r['name'], r['eligible']) for r in short['matches']], [('deploy', True), ('deploy-docs', True)])
+        self.assertLessEqual(len(short['matches'][0]['description']), inv.DESC_LIMIT + 3)
+
+    def test_installed_names_covers_both_tools(self):
+        skill(self.home / '.claude' / 'skills', 'a-one')
+        skill(self.home / '.agents' / 'skills', 'b-two')
+        self.assertEqual(inv.installed_names(self.proj, home=self.home, env=self.env), ['a-one', 'b-two'])
+
 if __name__ == '__main__':
     unittest.main()
