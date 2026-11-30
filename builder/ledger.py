@@ -9,14 +9,16 @@ def _days(day, today):
     return (date.fromisoformat(today) - date.fromisoformat(day[:10])).days
 
 
+def repo_licensed(meta):
+    return bool(meta.get('license')) and meta['license'] != 'NOASSERTION'
+
+
 def admit(meta, today):
     """Reason the repo cannot be listed at all, or None."""
     if meta.get('fork'):
         return 'fork'
     if meta.get('archived'):
         return 'archived'
-    if not meta.get('license') or meta['license'] == 'NOASSERTION':
-        return 'no_license'
     if (meta.get('stars') or 0) < 50:
         return 'few_stars'
     if _days(meta['created_at'], today) < 14:

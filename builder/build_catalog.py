@@ -115,6 +115,10 @@ def verify(gh, meta, today):
         rec, _ = validate_skill(text, folder)
         if rec:
             skills.append(dict(rec, path=p))
+    if skills and not ledger.repo_licensed(meta):
+        skills = [s for s in skills if s.get('license')]  # no project license: each skill must state its own
+        if not skills:
+            return dict(entry, result='rejected:no_license')
     return dict(entry, result='ok', skills=skills) if skills else dict(entry, result='rejected:no_valid_skill')
 
 

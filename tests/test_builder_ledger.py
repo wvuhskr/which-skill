@@ -28,8 +28,8 @@ class Admit(unittest.TestCase):
         self.assertIsNone(ledger.admit(meta(), TODAY))
         self.assertEqual(ledger.admit(meta(fork=True), TODAY), 'fork')
         self.assertEqual(ledger.admit(meta(archived=True), TODAY), 'archived')
-        self.assertEqual(ledger.admit(meta(license=None), TODAY), 'no_license')
-        self.assertEqual(ledger.admit(meta(license='NOASSERTION'), TODAY), 'no_license')
+        self.assertIsNone(ledger.admit(meta(license=None), TODAY), 'checked per skill instead')
+        self.assertIsNone(ledger.admit(meta(license='NOASSERTION'), TODAY))
         self.assertEqual(ledger.admit(meta(stars_=49), TODAY), 'few_stars')
         self.assertEqual(ledger.admit(meta(created='2026-11-20T00:00:00Z'), TODAY), 'too_new')
 

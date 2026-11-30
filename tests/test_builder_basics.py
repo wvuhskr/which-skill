@@ -20,6 +20,12 @@ class Validate(unittest.TestCase):
         self.assertIsNone(why)
         self.assertEqual(rec, {'name': 'pdf-merge', 'description': 'Merge PDF files.'})
 
+    def test_skill_level_license_is_kept(self):
+        text = '---\nname: pdf\ndescription: PDF work.\nlicense: Complete terms in LICENSE.txt\n---\n'
+        rec, _ = validate_skill(text, 'pdf')
+        self.assertEqual(rec['license'], 'Complete terms in LICENSE.txt')
+        self.assertNotIn('license', validate_skill(md(), 'pdf-merge')[0])
+
     def test_rejections(self):
         cases = [
             (md(name='PDF_Merge'), 'PDF_Merge', 'bad_name'),

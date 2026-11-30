@@ -128,6 +128,27 @@ class Run(unittest.TestCase):
         self.assertIn('official/skills', json.loads(self.files()[bc.LEDGER]))
         self.assertLessEqual(len(queries), 40)
 
+    def test_repo_without_license_listed_only_with_per_skill_licenses(self):
+        gh = FakeGitHub({'off/skills', 'bare/skills'})
+        orig_search, orig_raw = gh.search, gh.raw
+
+        def search(q, page):
+            res = orig_search(q, page)
+            for it in res['items']:
+                it['license'] = None
+            return res
+
+        def raw(repo, sha, path):
+            text = orig_raw(repo, sha, path)
+            return text.replace('---\n', '---\nlicense: Complete terms in LICENSE.txt\n', 1) if repo == 'off/skills' else text
+        gh.search, gh.raw = search, raw
+        self.run_bc(gh, bootstrap=True)
+        led = json.loads(self.files()[bc.LEDGER])
+        self.assertEqual(led['bare/skills']['result'], 'rejected:no_license')
+        cat = json.loads(self.files()[bc.CATALOG])
+        self.assertEqual([(s['repo'], s['license']) for s in cat['skills']],
+                         [('off/skills', 'Complete terms in LICENSE.txt')])
+
     def test_incomplete_search_aborts_with_files_identical(self):
         before = self.files()
         code, summary = self.run_bc(FakeGitHub(self.repos, fail_search=True))

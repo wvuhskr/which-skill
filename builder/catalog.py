@@ -47,8 +47,10 @@ def project(led, metas, history, today, previous, run_id, trending_ok):
                 'license': meta['license'], 'checked_commit': e['checked_commit'], 'checked_on': e['checked_on'],
                 'check_overdue': _days(e['checked_on'], today) > OVERDUE_DAYS, 'score': score(meta, d, today),
                 'deltas': d, 'flags': stars.flags(meta, d, today)}
-        for s in e['skills'][:MAX_PER_REPO]:
-            skills.append(dict(base, path=s['path'], name=s['name'], description=s['description']))
+        licensed = ledger.repo_licensed(meta)
+        for s in [s for s in e['skills'] if licensed or s.get('license')][:MAX_PER_REPO]:
+            skills.append(dict(base, path=s['path'], name=s['name'], description=s['description'],
+                               license=meta['license'] if licensed else s['license']))
     skills.sort(key=lambda s: (-s['score'], s['repo'], s['path']))
     skills = skills[:MAX_SKILLS]
     count = len({s['repo'] for s in skills})

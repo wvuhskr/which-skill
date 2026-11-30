@@ -31,4 +31,7 @@ def validate_skill(text, folder):
         return None, 'name_folder_mismatch'
     if not 1 <= len(desc) <= 1024:
         return None, 'bad_description'
-    return {'name': name, 'description': sanitize(desc)}, None
+    rec = {'name': name, 'description': sanitize(desc)}
+    if fields.get('license'):
+        rec['license'] = sanitize(fields['license'], 80)
+    return rec, None
