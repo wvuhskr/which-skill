@@ -110,6 +110,24 @@ class Run(unittest.TestCase):
         self.assertEqual(summary['errors'], 0)
         self.assertEqual(json.loads(self.files()[bc.LEDGER])['o/r000']['result'], 'rejected:no_valid_skill')
 
+    def test_discovery_also_finds_repos_without_topic_tags(self):
+        queries = []
+        gh = FakeGitHub(self.repos)
+        orig = gh.search
+
+        def search(q, page):
+            queries.append(q)
+            res = orig(q, page)
+            if 'in:name' in q and page == 1:
+                res['items'] = res['items'] + [item('official/skills', 5000)]
+            return res
+        gh.search = search
+        self.run_bc(gh, bootstrap=True)
+        self.assertTrue(any('skills in:name' in q for q in queries))
+        self.assertTrue(any('in:description' in q for q in queries))
+        self.assertIn('official/skills', json.loads(self.files()[bc.LEDGER]))
+        self.assertLessEqual(len(queries), 40)
+
     def test_incomplete_search_aborts_with_files_identical(self):
         before = self.files()
         code, summary = self.run_bc(FakeGitHub(self.repos, fail_search=True))

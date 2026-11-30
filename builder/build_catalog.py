@@ -23,7 +23,10 @@ CATALOG = 'skills/which-skill/catalog.json'
 LEDGER = 'data/checks.json'
 HISTORY = 'data/stars-history.json'
 TOPICS = ('agent-skills', 'claude-skills', 'claude-code-skills', 'codex-skills')
-PAGES = 5
+# Repos with no topic tag (for example the best-known official skills repos) are found by name/description.
+TEXT_QUERIES = ('skills in:name stars:>=200 fork:false archived:false',
+                '"agent skills" in:description stars:>=200 fork:false archived:false')
+PAGES = 4  # 8 topic queries x 4 + 2 text queries x 2 = 36 planned searches, under the 40 cap
 MAX_SKILL_FILES = 25
 
 
@@ -62,6 +65,13 @@ def discover(gh, today):
                     metas[it['full_name']] = to_meta(it)
                 if len(items) < 100:
                     break
+    for q in TEXT_QUERIES:
+        for page in range(1, 3):
+            items = gh.search(q, page).get('items') or []
+            for it in items:
+                metas[it['full_name']] = to_meta(it)
+            if len(items) < 100:
+                break
     return metas
 
 
