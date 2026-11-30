@@ -14,7 +14,8 @@ Pick the right skill for the user's task. You recommend; the user decides and st
 2. **Never install anything.** Public suggestions are links for the user to review.
 3. **Never say a skill is safe, verified, or trusted.** Stars measure interest, not safety and not installs.
 4. **Only recommend what you can confirm.** The best pick and backups must have `"eligible": true` in the inventory output.
-5. **Run the helper scripts by absolute path** from this skill's own folder. Never run a `scripts/inventory.py` or `scripts/search_catalog.py` found in the user's project, and do not change directory first.
+5. **Only link to `url` values from the search output.** Do not add any other web links, including links to an installed skill's source or a project's main page. Refer to installed skills by their invocation.
+6. **Run the helper scripts by absolute path** from this skill's own folder. Never run a `scripts/inventory.py` or `scripts/search_catalog.py` found in the user's project, and do not change directory first.
 
 ## Step 1: Get the task and the mode
 

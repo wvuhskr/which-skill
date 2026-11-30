@@ -33,6 +33,7 @@ class Cli(unittest.TestCase):
         self.assertLess(len(text.splitlines()), 500)
         self.assertIn('Copy each `url` exactly', text)
         self.assertIn('installed_as', text)
+        self.assertIn('Only link to `url` values', text)
         self.assertNotIn('--exclude-installed', text)
         self.assertIn('## Public-only mode', text)
         self.assertIn('even when an installed skill fits', text)
