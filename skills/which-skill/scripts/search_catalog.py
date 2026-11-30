@@ -120,13 +120,15 @@ def present(s):
             'url': ('https://github.com/%s/tree/%s/%s' % (repo, sha, folder)).rstrip('/')}
 
 
-def report(cat, query, exclude, limit, now):
+def report(cat, query, exclude, limit, now, installed=None):
     try:
         built = calendar.timegm(time.strptime(cat['built_at'][:19], '%Y-%m-%dT%H:%M:%S'))
         stale_days = max(0, int((now - built) // 86400))
     except ValueError:
         stale_days = 9999
     results = [p for p in (present(s) for s in search(cat, query, exclude, limit)) if p]
+    for r in results:
+        r['installed_as'] = (installed or {}).get(r['name'].lower(), [])
     return {'notice': NOTICE, 'built_at': cat['built_at'], 'stale_days': stale_days, 'stale': stale_days > 3,
             'trending_ok': bool(cat.get('trending_ok')), 'catalog_empty': not cat['skills'], 'results': results}
 
@@ -136,8 +138,9 @@ def main():
     ap = argparse.ArgumentParser(description='Search the catalog of popular public skills.')
     ap.add_argument('query')
     ap.add_argument('--exclude', nargs='*', default=[], help='skill names to leave out')
-    ap.add_argument('--exclude-installed', action='store_true', help='leave out every skill installed in Claude Code or Codex')
-    ap.add_argument('--project-dir', default='.', help="the user's working folder (for --exclude-installed)")
+    ap.add_argument('--mark-installed', action='store_true',
+                    help='mark results whose name matches a skill installed in Claude Code or Codex')
+    ap.add_argument('--project-dir', default='.', help="the user's working folder (for --mark-installed)")
     ap.add_argument('--limit', type=int, default=10)
     ap.add_argument('--offline', action='store_true', help='use only the bundled catalog')
     ap.add_argument('--catalog', help='path to a catalog file (testing)')
@@ -150,11 +153,11 @@ def main():
     if cat is None:
         sys.stderr.write('which-skill: no readable catalog\n')
         sys.exit(1)
-    exclude = list(args.exclude)
-    if args.exclude_installed:
-        from inventory import installed_names
-        exclude += installed_names(args.project_dir)
-    json.dump(report(cat, args.query, exclude, args.limit, time.time()), sys.stdout)
+    installed = None
+    if args.mark_installed:
+        from inventory import installed_index
+        installed = installed_index(args.project_dir)
+    json.dump(report(cat, args.query, args.exclude, args.limit, time.time(), installed), sys.stdout)
     sys.stdout.write('\n')
 
 

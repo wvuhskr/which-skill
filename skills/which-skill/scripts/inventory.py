@@ -307,6 +307,14 @@ def shortlist(out, query, top=40):
             'eligible_names': sorted({r['name'] for r in active if r['eligible'] and id(r) not in picked})}
 
 
+def installed_index(project_dir, home=None, env=None):
+    """Short skill name (plugin prefix removed) -> how to start each installed copy, both tools."""
+    idx = {}
+    for r in inventory('claude', project_dir, home, env)['registrations']:
+        idx.setdefault(r['name'].split(':')[-1].lower(), set()).add(r['invocation'])
+    return {k: sorted(v) for k, v in sorted(idx.items())}
+
+
 def installed_names(project_dir, home=None, env=None):
     """Every skill name installed in either tool, for leaving them out of public suggestions."""
     return sorted({r['name'] for r in inventory('claude', project_dir, home, env)['registrations']})

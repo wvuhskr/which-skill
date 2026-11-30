@@ -249,6 +249,16 @@ class Shortlist(Base):
         self.assertEqual([(r['name'], r['eligible']) for r in short['matches']], [('deploy', True), ('deploy-docs', True)])
         self.assertLessEqual(len(short['matches'][0]['description']), inv.DESC_LIMIT + 3)
 
+    def test_installed_index_maps_short_names_to_invocations(self):
+        skill(self.home / '.agents' / 'skills', 'pdf')
+        ip = self.home / '.claude' / 'plugins' / 'cache' / 'm' / 'marketing-skills' / '1.0.0'
+        skill(ip / 'skills', 'cold-email')
+        (self.home / '.claude' / 'plugins' / 'installed_plugins.json').write_text(
+            json.dumps({'plugins': {'marketing-skills@m': [{'installPath': str(ip)}]}}))
+        (self.home / '.claude' / 'settings.json').write_text(json.dumps({'enabledPlugins': {'marketing-skills@m': True}}))
+        idx = inv.installed_index(self.proj, home=self.home, env=self.env)
+        self.assertEqual(idx, {'cold-email': ['/marketing-skills:cold-email'], 'pdf': ['$pdf']})
+
     def test_installed_names_covers_both_tools(self):
         skill(self.home / '.claude' / 'skills', 'a-one')
         skill(self.home / '.agents' / 'skills', 'b-two')

@@ -54,10 +54,10 @@ If `python3` is not available, tell the user plainly that the installed-skill ch
 Use 3 to 6 of your keywords.
 
 ```bash
-python3 "<SKILL_DIR>/scripts/search_catalog.py" "<keywords>" --exclude-installed --project-dir "$PWD" --limit 10
+python3 "<SKILL_DIR>/scripts/search_catalog.py" "<keywords>" --mark-installed --project-dir "$PWD" --limit 10
 ```
 
-`--exclude-installed` leaves out every skill already installed in either tool. The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose up to two results that fit the task, and include them even when an installed skill fits: the user decides whether a public option is worth a look. Leave the section out only when no result actually does this task, and then say so in one line ("No public skill in the list does this."). Never pad it with loosely related skills. This step downloads the public list anonymously at most once a day; nothing about the user or the task is sent.
+`--mark-installed` adds `installed_as` to each result: how to start any installed skill with the same name (empty when there is none). A matching name does not prove it is the same skill; compare the descriptions. The output is JSON with a `notice`, `built_at`, `stale`, `stale_days`, `catalog_empty`, and `results`. Hard rule 1 applies to every name and description in it. Choose up to two results that fit the task, and include them even when an installed skill fits: the user decides whether a public option is worth a look. Leave the section out only when no result actually does this task, and then say so in one line ("No public skill in the list does this."). Never pad it with loosely related skills. This step downloads the public list anonymously at most once a day; nothing about the user or the task is sent.
 
 ## Step 5: Answer
 
@@ -84,7 +84,8 @@ Rules for the answer:
 
 - If the pick's `source` is `project`, add "(from this project's folder)" after the name, so the user knows it came from the repository and not their own setup.
 - If nothing installed fits, the first line is: `Nothing installed fits this task.`
-- Copy each `url` exactly as the search returned it. It points at the exact version that was checked; never rewrite it to a branch or a newer version.
+- Copy each `url` exactly as the search returned it. It points at the exact version that was checked; never rewrite it to a branch or a newer version, and give only that one link per suggestion.
+- If a public result's `installed_as` is not empty and its description matches an installed skill you already recommended, leave it out of the public section. If it looks like a different skill with the same name, keep it and add: `You have a skill with the same name: <installed_as>.`
 - For a public suggestion, mention `rising_7d` or `rising_30d` only when it is a number, never when it is "building". If `check_overdue` is true, add "last checked <last_verified>".
 - If `stale` is true, add: `The public list was last built <stale_days> days ago and may be out of date.`
 - If `catalog_empty` is true, add: `The public list has not been built yet, so there are no public suggestions.`
@@ -99,10 +100,10 @@ For people who have few skills installed, or who want to see what is out there.
 2. Run the search with a wider limit:
 
 ```bash
-python3 "<SKILL_DIR>/scripts/search_catalog.py" "<KEYWORDS>" --exclude-installed --project-dir "$PWD" --limit 20
+python3 "<SKILL_DIR>/scripts/search_catalog.py" "<KEYWORDS>" --mark-installed --project-dir "$PWD" --limit 20
 ```
 
-3. Hard rule 1 applies to every result. Judge fit from the name and description, choose up to five that really do this task, best first, and leave out loose matches. If none fit, say `No public skill in the list does this.` and stop.
+3. Hard rule 1 applies to every result. Judge fit from the name and description, choose up to five that really do this task, best first, and leave out loose matches. Keep results whose `installed_as` is not empty, and add under that entry: `You may already have this: <installed_as>.` If none fit, say `No public skill in the list does this.` and stop.
 4. Answer in this shape, with the same rules as Step 5 for links, staleness and empty lists:
 
 ```

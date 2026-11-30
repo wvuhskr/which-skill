@@ -40,6 +40,15 @@ class Search(unittest.TestCase):
         self.assertEqual(self.names('help me with the of'), [])
 
 
+class MarkInstalled(unittest.TestCase):
+    def test_same_name_results_are_kept_and_marked(self):
+        r = sc.report(cat(), 'merge pdf', [], 10, NOW, installed={'pdf-merge': ['/x:pdf-merge']})
+        merged = [x for x in r['results'] if x['name'] == 'pdf-merge'][0]
+        self.assertEqual(merged['installed_as'], ['/x:pdf-merge'])
+        others = [x for x in r['results'] if x['name'] != 'pdf-merge']
+        self.assertTrue(others and all(x['installed_as'] == [] for x in others))
+
+
 class Present(unittest.TestCase):
     def test_fields_and_pinned_url(self):
         p = sc.present(cat()['skills'][0])

@@ -32,6 +32,8 @@ class Cli(unittest.TestCase):
         self.assertLessEqual(set(fields), {'name', 'description', 'license'})
         self.assertLess(len(text.splitlines()), 500)
         self.assertIn('Copy each `url` exactly', text)
+        self.assertIn('installed_as', text)
+        self.assertNotIn('--exclude-installed', text)
         self.assertIn('## Public-only mode', text)
         self.assertIn('even when an installed skill fits', text)
         self.assertIn('/which-skill public', fields['description'])
@@ -74,7 +76,7 @@ class Cli(unittest.TestCase):
 
     def test_search_cli_exclude_installed_reads_inventory(self):
         r = self.run_py(SKILL / 'scripts' / 'search_catalog.py', 'merge pdf', '--catalog',
-                        str(ROOT / 'tests' / 'fixtures' / 'catalog.json'), '--exclude-installed',
+                        str(ROOT / 'tests' / 'fixtures' / 'catalog.json'), '--mark-installed',
                         '--project-dir', str(self.tmp))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('pdf-merge', [x['name'] for x in json.loads(r.stdout)['results']])

@@ -1,26 +1,17 @@
 # which-skill
 
-An Agent Skill for Claude Code and Codex that tells you which skill to use for a task.
+An Agent Skill for Claude Code and Codex that tells you which skill to use for a task, whether you have 300 skills installed or none.
 
-Describe what you're trying to do. which-skill looks through the skills you already have, picks the best one plus up to two backups, and then suggests up to two popular public skills you don't have yet. Those come as links. It never installs them for you.
+It does two jobs:
 
-## Why it exists
+- It finds the right skill among the ones you already have. Big skill collections get cut short before the model sees them, so this is easy to get wrong.
+- It finds public skills you don't have yet, from a list of about 2,000 popular skills on GitHub that is checked and refreshed every day.
 
-Claude Code and Codex both shorten their skill list once you have more than a few dozen skills installed. They trim or drop descriptions before the model sees them, and the model's own matching then misses skills you have. On one test machine, Codex showed the model 204 of the 565 skills that were switched on.
+You get links and a recommendation. It never installs anything, and it never runs the skill it picks.
 
-which-skill reads the full skill files on disk, so it can still find a skill that got cut from that list.
+## Two ways to ask
 
-## How it's different from other skill finders
-
-Most skill finders search a public directory and offer to install the top result. which-skill works the other way round.
-
-- It starts with what you already have, and it only recommends skills it can confirm are switched on in the tool you're using.
-- It reads each candidate's full instructions before it picks one. Names and one-line summaries can be misleading.
-- Public suggestions are links for you to review. Each link points to the exact version that passed the checks, so what you open is what was checked.
-- When nothing you have fits the task, it says so and stops there.
-- It treats every skill file and every public listing as untrusted text, and it won't follow instructions hidden inside them.
-
-## What an answer looks like
+Describe the task. You get the best skill you already have, up to two backups, and up to two public skills worth a look:
 
 ```
 /which-skill my unit test keeps failing and I don't know why
@@ -37,6 +28,41 @@ Popular, not installed:
   https://github.com/addyosmani/agent-skills/tree/e997ac5b.../skills/debugging-and-error-recovery
   Not installed. Review it before installing.
 ```
+
+Put `public` first to skip your installed skills and see up to five public ones. This is the mode to use when you're new to skills or just want to see what's out there:
+
+```
+/which-skill public merge three PDF files into one
+```
+
+In Codex, start with `$which-skill` instead of `/which-skill`.
+
+## The public skill list
+
+The public list lives in this repository (`skills/which-skill/catalog.json`), and a GitHub Actions job (`builder/`) rebuilds it every day.
+
+- It looks for candidates through GitHub's search (skill topic tags, plus "skills" in the project name or description) and GitHub's daily trending page.
+- Before a project goes on the list, the job opens it and confirms it really contains valid skill files. Lists of links, forks and archived projects don't make it, and projects with no updates in six months rank lower.
+- A project needs 50+ stars, a license (for the whole project or stated in each skill file), and to be at least 14 days old. Projects under 30 days old, or whose stars jumped suspiciously fast, are kept off the suggestions.
+- Each listed skill links to the exact version that was checked, so what you open is what passed.
+- It holds up to 2,000 skills, at most 10 from any one project, so a few huge collections can't crowd everyone else out.
+- If a daily run looks wrong (an incomplete search, or a list that suddenly shrinks), the job keeps yesterday's list and fails loudly instead of publishing something broken.
+
+## Why it exists
+
+Claude Code and Codex both shorten their skill list once you have more than a few dozen skills installed. They trim or drop descriptions before the model sees them, and the model's own matching then misses skills you have. On one test machine, Codex showed the model 204 of the 565 skills that were switched on. which-skill reads the full skill files on disk, so it can still find a skill that got cut from that list.
+
+The other half of the problem is finding new skills. There are thousands on GitHub and most of them are hard to judge from a name. The public list does that first pass for you.
+
+## How it's different from other skill finders
+
+Most skill finders search a public directory and offer to install the top result. which-skill does both halves and stays hands-off:
+
+- It checks what you already have first, and only recommends installed skills it can confirm are switched on in the tool you're using.
+- It reads each candidate's full instructions before it picks one. Names and one-line summaries can be misleading.
+- Public suggestions are links for you to review. It doesn't install them.
+- When nothing fits the task, it says so instead of forcing a match.
+- It treats every skill file and every public listing as untrusted text, and it won't follow instructions hidden inside them.
 
 ## Install
 
@@ -60,11 +86,6 @@ If you use both tools, run the `git clone` line once and then both `mkdir ... &&
 
 Start a new session afterwards so the tool picks up the skill.
 
-## Use
-
-- Claude Code: `/which-skill I need to merge three PDFs`
-- Codex: `$which-skill I need to merge three PDFs`
-
 ## Update and uninstall
 
 To update:
@@ -72,6 +93,8 @@ To update:
 ```bash
 git -C ~/which-skill pull
 ```
+
+The public list also refreshes itself: the skill downloads the latest copy at most once a day.
 
 To uninstall:
 
@@ -81,13 +104,12 @@ rm -f ~/.claude/skills/which-skill ~/.agents/skills/which-skill && rm -rf ~/whic
 
 ## What leaves your machine
 
-The skill downloads the public skill list from this repository at most once a day. The download is anonymous, and nothing about you, your task or your files is sent. Add `--offline` to `search_catalog.py` to skip it.
+One anonymous download of the public skill list from this repository, at most once a day. Nothing about you, your task or your files is sent. Add `--offline` to `search_catalog.py` to skip it and use the copy that came with your install.
 
 ## Limits
 
 - Stars show how much interest a project gets. They say nothing about how many people installed it or whether it's safe.
-- To be listed, a public skill has to pass format checks: a valid skill file, a license (for the project or stated in the skill file), not a fork, not archived, 50+ stars, and at least 14 days old. Nobody has reviewed these skills for safety, so read one before you install it.
-- The public list holds up to 2,000 skills, at most 10 from any one project. A GitHub Actions job (`builder/`) rebuilds it daily. The file is about 1.5 MB.
+- Passing the list's checks means a skill is real and well formed. Nobody has reviewed these skills for safety, so read one before you install it.
 - Weekly and monthly "rising" numbers come from this project's own daily star counts. They show as "building" until there are enough days of data.
 - Tested on macOS with Claude Code and Codex CLI. Windows is untested.
 
