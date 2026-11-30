@@ -31,6 +31,7 @@ class Cli(unittest.TestCase):
         self.assertTrue(1 <= len(fields['description']) <= 1024)
         self.assertLessEqual(set(fields), {'name', 'description', 'license'})
         self.assertLess(len(text.splitlines()), 500)
+        self.assertIn('Copy each `url` exactly', text)
 
     def test_inventory_cli_runs_from_a_project_with_planted_scripts(self):
         proj = self.tmp / 'proj'

@@ -82,6 +82,7 @@ Rules for the answer:
 
 - If the pick's `source` is `project`, add "(from this project's folder)" after the name, so the user knows it came from the repository and not their own setup.
 - If nothing installed fits, the first line is: `Nothing installed fits this task.`
+- Copy each `url` exactly as the search returned it. It points at the exact version that was checked; never rewrite it to a branch or a newer version.
 - For a public suggestion, mention `rising_7d` or `rising_30d` only when it is a number, never when it is "building". If `check_overdue` is true, add "last checked <last_verified>".
 - If `stale` is true, add: `The public list was last built <stale_days> days ago and may be out of date.`
 - If `catalog_empty` is true, add: `The public list has not been built yet, so there are no public suggestions.`

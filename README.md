@@ -34,7 +34,8 @@ One anonymous download of the public catalog file from this repository, at most 
 ## Limits you should know
 
 - Stars measure interest. They are not install counts and they are not a safety signal.
-- A skill being listed here means it passed format checks (valid skill file, license, not a fork, not archived, 50+ stars). It does not mean anyone reviewed it for safety. Read a skill before you install it.
+- A skill being listed here means it passed format checks (valid skill file; a license for the project or stated in the skill file; not a fork; not archived; 50+ stars; at least 14 days old). It does not mean anyone reviewed it for safety. Read a skill before you install it.
+- The public list holds up to 2,000 skills, at most 10 from any one project, rebuilt daily by a GitHub Actions job (`builder/`). It is about 1.5 MB.
 - Weekly and monthly "rising" numbers are worked out from this project's own daily star counts and show as "building" until enough days exist.
 - Tested on macOS with Claude Code and Codex CLI. Windows is untested.
 
