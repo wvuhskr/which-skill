@@ -22,7 +22,8 @@ def ok(repo, n_skills=1, checked='2026-11-29', missing=0):
     m = meta(repo)
     return {'default_branch': 'main', 'pushed_at': m['pushed_at'], 'checked_commit': 'b' * 40,
             'checked_on': checked, 'result': 'ok', 'missing_builds': missing, 'meta': m,
-            'skills': [{'path': 'skills/s%d/SKILL.md' % i, 'name': 's%d' % i, 'description': 'd'}
+            'skills': [{'path': 'skills/s%d/SKILL.md' % i, 'name': '%s-s%d' % (repo.replace('/', '-'), i),
+                        'description': 'Skill %d of %s.' % (i, repo)}
                        for i in range(n_skills)]}
 
 
@@ -98,6 +99,52 @@ class Valves(unittest.TestCase):
         cat = self.build(10)
         cat['skills'][0]['description'] = 'x' * (catalog.MAX_BYTES + 1)
         self.assertEqual(catalog.valves(cat, None, discovery_ok=True, bootstrap=True), 'too_large')
+
+
+def entry(repo, skills, stars=100):
+    e = ok(repo)
+    e['meta'] = meta(repo, stars)
+    e['skills'] = [{'path': path, 'name': name, 'description': desc} for path, name, desc in skills]
+    return e
+
+
+PDF = 'Use this skill whenever the user wants to do anything with PDF files: merge, split, extract text.'
+
+
+class Duplicates(unittest.TestCase):
+    def build(self, led):
+        return [(s['repo'], s['path']) for s in catalog.project(led, {}, {}, TODAY, None, 'r', True)['skills']]
+
+    def test_copy_in_another_repo_keeps_the_more_popular_one(self):
+        led = {'orig/skills': entry('orig/skills', [('skills/pdf/SKILL.md', 'pdf', PDF)], stars=200000),
+               'copy/awesome': entry('copy/awesome', [('pdf/SKILL.md', 'pdf', PDF + ' Use it a lot.'),
+                                                      ('other/SKILL.md', 'other', 'Something else entirely.')],
+                                     stars=80000)}
+        self.assertEqual(self.build(led), [('orig/skills', 'skills/pdf/SKILL.md'),
+                                           ('copy/awesome', 'other/SKILL.md')])
+
+    def test_same_name_different_skill_is_kept(self):
+        led = {'a/x': entry('a/x', [('s/review/SKILL.md', 'review', 'Review a pull request for bugs.')], 500),
+               'b/y': entry('b/y', [('s/review/SKILL.md', 'review', 'Score a restaurant menu for a food blog.')])}
+        self.assertEqual(len(self.build(led)), 2)
+
+    def test_same_name_twice_in_one_repo_keeps_shortest_path(self):
+        led = {'a/x': entry('a/x', [('plugins/codex/skills/plan/SKILL.md', 'plan', 'Plan with files.'),
+                                    ('skills/plan/SKILL.md', 'plan', 'Plan with files, for any agent.')])}
+        self.assertEqual(self.build(led), [('a/x', 'skills/plan/SKILL.md')])
+
+    def test_test_fixture_skills_are_dropped(self):
+        led = {'a/x': entry('a/x', [('tests/fixtures/sample/SKILL.md', 'sample', 'A fixture.'),
+                                    ('internal/testdata/skills/demo/SKILL.md', 'demo', 'Demo.'),
+                                    ('src/__tests__/t/SKILL.md', 't', 'T.'),
+                                    ('skills/contest-helper/SKILL.md', 'contest-helper', 'Real skill.')])}
+        self.assertEqual(self.build(led), [('a/x', 'skills/contest-helper/SKILL.md')])
+
+    def test_removed_copies_free_slots_for_the_repos_other_skills(self):
+        copies = [('c%d/SKILL.md' % i, 'n%d' % i, 'Shared text number %d for a copied skill.' % i) for i in range(10)]
+        led = {'orig/o': entry('orig/o', copies, stars=9000),
+               'copy/c': entry('copy/c', copies + [('own/SKILL.md', 'own', 'Its own skill.')], stars=60)}
+        self.assertIn(('copy/c', 'own/SKILL.md'), self.build(led))
 
 
 if __name__ == '__main__':

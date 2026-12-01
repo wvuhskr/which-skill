@@ -59,6 +59,7 @@ The public list lives in this repository (`skills/which-skill/catalog.json`), an
 - A project needs 50+ stars, a license (for the whole project or stated in each skill file), and to be at least 14 days old. Projects under 30 days old, or whose stars jumped suspiciously fast, are kept off the suggestions.
 - Each listed skill links to the exact version that was checked, so what you open is what passed.
 - It holds up to 2,000 skills, at most 10 from any one project, so a few huge collections can't crowd everyone else out.
+- A skill copied into other projects is listed once, from the most popular project. Sample skills that live in other projects' test folders are left out.
 - If a daily run looks wrong (an incomplete search, or a list that suddenly shrinks), the job keeps yesterday's list and fails loudly instead of publishing something broken.
 
 ## Why it exists
