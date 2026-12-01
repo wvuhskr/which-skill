@@ -1,0 +1,16 @@
+{
+  "name": "which-skill",
+  "description": "which-skill: find the right skill for a task.",
+  "owner": {
+    "name": "wvuhskr",
+    "url": "https://github.com/wvuhskr"
+  },
+  "plugins": [
+    {
+      "name": "which-skill",
+      "description": "Picks the right installed skill for a task, flags skills that won't run, and suggests popular public skills. Link only, never installs.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

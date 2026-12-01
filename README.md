@@ -48,7 +48,7 @@ None of these are installed. Review a skill before installing it.
 
 If you already have a skill with the same name, the answer says so and tells you how to start it.
 
-In Codex, start with `$which-skill` instead of `/which-skill`.
+In Codex, start with `$which-skill` instead of `/which-skill`. If you installed the Claude Code plugin, start with `/which-skill:which-skill`.
 
 ## The public skill list
 
@@ -79,7 +79,29 @@ Most skill finders search a public directory and offer to install the top result
 
 ## Install
 
-You need Python 3.9 or newer. There are no other dependencies.
+### Easiest: Claude Code, one command
+
+Type this into a Claude Code chat (Claude Code 2.1.275 or later):
+
+```
+/plugin install which-skill --marketplace wvuhskr/which-skill
+```
+
+Start a new session, then use it as `/which-skill:which-skill <task>`. Installed this way, it updates itself through Claude Code's plugin system.
+
+### Or ask your AI to do it
+
+Open Claude Code or Codex and send:
+
+```
+Install the which-skill skill from https://github.com/wvuhskr/which-skill. Follow its README.
+```
+
+It will show you each command before it runs it. Approve them, then start a new session.
+
+### Or install by hand in Terminal
+
+You need Python 3.9 or newer and git. Macs already have both: the first time either one runs, macOS may show a pop-up asking to install the Command Line Tools. Click Install, wait for it to finish, then run the command again. There are no other dependencies.
 
 Claude Code:
 
@@ -101,7 +123,9 @@ Start a new session afterwards so the tool picks up the skill.
 
 ## Update and uninstall
 
-To update:
+If you installed the Claude Code plugin, type `/plugin uninstall which-skill@which-skill` in a Claude Code chat to remove it.
+
+If you installed by hand, to update:
 
 ```bash
 git -C ~/which-skill pull
