@@ -117,5 +117,5 @@ Public skills for <task in the user's words>:
 2. ...
 
 None of these are installed. Review a skill before installing it.
-To check what you already have instead, ask again without "public".
+To check what you already have instead, ask again with the same command, without "public".
 ```
