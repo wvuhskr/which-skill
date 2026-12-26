@@ -67,8 +67,8 @@
   "result": "rejected:no_valid_skill"
  },
  "0xNyk/awesome-hermes-agent": {
-  "checked_commit": "fd81147e1307145dc6151ed4257a257bb1def511",
-  "checked_on": "2026-12-22",
+  "checked_commit": "8810cd03a81e24e6e6c351e32aa20cdfeebe07bb",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -78,12 +78,12 @@
    "fork": false,
    "license": "CC-BY-4.0",
    "owner": "0xNyk",
-   "pushed_at": "2026-12-21T15:20:37Z",
+   "pushed_at": "2026-12-26T03:48:00Z",
    "repo": "0xNyk/awesome-hermes-agent",
-   "stars": 6182
+   "stars": 6197
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-21T15:20:37Z",
+  "pushed_at": "2026-12-26T03:48:00Z",
   "result": "rejected:no_valid_skill"
  },
  "0xS4N4TG/papercut-explainer": {
@@ -189,8 +189,8 @@
    "repo": "0xpili/simplified-technical-english",
    "stars": 1037
   },
-  "missing_builds": 6,
-  "missing_day": "2026-12-25",
+  "missing_builds": 7,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-16T02:16:57Z",
   "result": "ok",
   "skills": [
@@ -385,8 +385,8 @@
    "repo": "1jehuang/jcode",
    "stars": 23860
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T03:24:54Z",
   "result": "ok",
   "skills": [
@@ -703,8 +703,8 @@
    "repo": "ADScanPro/Claude-AD",
    "stars": 227
   },
-  "missing_builds": 16,
-  "missing_day": "2026-12-25",
+  "missing_builds": 17,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-24T18:14:38Z",
   "result": "ok",
   "skills": [
@@ -765,8 +765,8 @@
    "repo": "AGIHunt/blurt",
    "stars": 507
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T13:18:23Z",
   "result": "ok",
   "skills": [
@@ -958,8 +958,8 @@
    "repo": "AbdelStark/awesome-typesafe-jev",
    "stars": 621
   },
-  "missing_builds": 23,
-  "missing_day": "2026-12-25",
+  "missing_builds": 24,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-01T21:27:01Z",
   "result": "ok",
   "skills": [
@@ -1005,8 +1005,8 @@
    "repo": "Affitor/affiliate-skills",
    "stars": 823
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-19T19:33:03Z",
   "result": "ok",
   "skills": [
@@ -1333,8 +1333,8 @@
   ]
  },
  "Agents365-ai/drawio-skill": {
-  "checked_commit": "c1f3c6d4cc201e71dbb295b40f06eb2963fe76f0",
-  "checked_on": "2026-12-25",
+  "checked_commit": "64032d259abf538cd31233abb202ee51c4b0519f",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -1344,12 +1344,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "Agents365-ai",
-   "pushed_at": "2026-12-25T10:54:08Z",
+   "pushed_at": "2026-12-26T01:53:49Z",
    "repo": "Agents365-ai/drawio-skill",
-   "stars": 11488
+   "stars": 11497
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T10:54:08Z",
+  "pushed_at": "2026-12-26T01:53:49Z",
   "result": "ok",
   "skills": [
    {
@@ -2128,8 +2128,8 @@
    "repo": "AlexsJones/llmfit",
    "stars": 40713
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-14T22:23:03Z",
   "result": "ok",
   "skills": [
@@ -2350,8 +2350,8 @@
    "repo": "AlphaGBM/investment-masters",
    "stars": 640
   },
-  "missing_builds": 6,
-  "missing_day": "2026-12-25",
+  "missing_builds": 7,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T04:10:24Z",
   "result": "ok",
   "skills": [
@@ -2593,8 +2593,8 @@
    "repo": "AlterLab-IEU/AlterLab-Academic-Skills",
    "stars": 106
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-16T06:53:46Z",
   "result": "ok",
   "skills": [
@@ -2872,8 +2872,8 @@
    "repo": "AmazingAng/old-coder",
    "stars": 769
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-23T18:55:18Z",
   "result": "ok",
   "skills": [
@@ -3328,8 +3328,8 @@
    "repo": "ArabelaTso/Skills-4-SE",
    "stars": 262
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-21T03:48:43Z",
   "result": "ok",
   "skills": [
@@ -3927,8 +3927,8 @@
    "repo": "BaaRai/ARTEX",
    "stars": 38999
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-12T19:11:50Z",
   "result": "ok",
   "skills": [
@@ -4259,8 +4259,8 @@
    "repo": "BenAIOS/benai-skills",
    "stars": 89
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-17T22:13:40Z",
   "result": "ok",
   "skills": [
@@ -4510,8 +4510,8 @@
    "repo": "Bil0000/Hill-Climb",
    "stars": 149
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-12T21:08:48Z",
   "result": "ok",
   "skills": [
@@ -4686,8 +4686,8 @@
    "repo": "BitterSecurity/Decepticon",
    "stars": 18558
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-17T11:41:02Z",
   "result": "ok",
   "skills": [
@@ -4849,8 +4849,8 @@
    "repo": "Brhiza/mingyu",
    "stars": 657
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-17T02:54:04Z",
   "result": "ok",
   "skills": [
@@ -5256,8 +5256,8 @@
   ]
  },
  "CCOSTAN/Home-AssistantConfig": {
-  "checked_commit": "4e7eb1ab949c652cd8c8243cf57b362cadadae18",
-  "checked_on": "2026-12-21",
+  "checked_commit": "2bdf781075ed71f82c65652a8c5a5992d249dad7",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "master",
   "meta": {
@@ -5267,12 +5267,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "CCOSTAN",
-   "pushed_at": "2026-12-21T04:22:33Z",
+   "pushed_at": "2026-12-26T02:58:51Z",
    "repo": "CCOSTAN/Home-AssistantConfig",
-   "stars": 5350
+   "stars": 5351
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-21T04:22:33Z",
+  "pushed_at": "2026-12-26T02:58:51Z",
   "result": "rejected:no_valid_skill"
  },
  "CHSZLab/AgenticAlgorithmEngineering": {
@@ -5318,8 +5318,8 @@
    "repo": "Calibre-Labs/reforge-ai-evals",
    "stars": 107
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-18T02:20:16Z",
   "result": "ok",
   "skills": [
@@ -5857,8 +5857,8 @@
    "repo": "ChromeDevTools/chrome-devtools-mcp",
    "stars": 61675
   },
-  "missing_builds": 16,
-  "missing_day": "2026-12-25",
+  "missing_builds": 17,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T16:16:41Z",
   "result": "ok",
   "skills": [
@@ -6150,8 +6150,8 @@
    "repo": "Code-and-Sorts/awesome-copilot-agents",
    "stars": 602
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-04-29T06:42:59Z",
   "result": "ok",
   "skills": [
@@ -6315,8 +6315,8 @@
    "repo": "CopilotKit/OpenBot",
    "stars": 15471
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-12T20:44:48Z",
   "result": "ok",
   "skills": [
@@ -6683,8 +6683,8 @@
    "repo": "DeadInternetStudios/100x-engineer-skill",
    "stars": 6026
   },
-  "missing_builds": 14,
-  "missing_day": "2026-12-25",
+  "missing_builds": 15,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-10T16:46:59Z",
   "result": "ok",
   "skills": [
@@ -6896,8 +6896,8 @@
   ]
  },
  "DenisSergeevitch/ex-ussr-kinship-research": {
-  "checked_commit": "6f410af4ee17f5623cc982aa4d89ff1ea40f9314",
-  "checked_on": "2026-12-25",
+  "checked_commit": "462fe546b3fe9d5fbffc158e279015fed46f038d",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -6907,12 +6907,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "DenisSergeevitch",
-   "pushed_at": "2026-12-24T21:22:50Z",
+   "pushed_at": "2026-12-25T21:22:12Z",
    "repo": "DenisSergeevitch/ex-ussr-kinship-research",
-   "stars": 3459
+   "stars": 3491
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T21:22:50Z",
+  "pushed_at": "2026-12-25T21:22:12Z",
   "result": "ok",
   "skills": [
    {
@@ -6938,8 +6938,8 @@
    "repo": "Desko77/claude-code-skills-1c",
    "stars": 106
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-03T13:58:08Z",
   "result": "ok",
   "skills": [
@@ -7731,8 +7731,8 @@
   ]
  },
  "Drix10/ai-resources": {
-  "checked_commit": "5833345e9ed03908cc7b093250e067204599c263",
-  "checked_on": "2026-12-25",
+  "checked_commit": "3686f94a86bb8fe7df2fe2f1b8038d3963cc6369",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -7742,12 +7742,12 @@
    "fork": false,
    "license": "CC-BY-4.0",
    "owner": "Drix10",
-   "pushed_at": "2026-12-24T12:55:42Z",
+   "pushed_at": "2026-12-25T17:05:54Z",
    "repo": "Drix10/ai-resources",
    "stars": 145
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T12:55:42Z",
+  "pushed_at": "2026-12-25T17:05:54Z",
   "result": "ok",
   "skills": [
    {
@@ -8041,8 +8041,8 @@
    "repo": "Egonex-AI/Understand-Anything",
    "stars": 96331
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-13T19:53:50Z",
   "result": "ok",
   "skills": [
@@ -8759,8 +8759,8 @@
    "repo": "FengZhenfei/carrel",
    "stars": 771
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T14:05:14Z",
   "result": "ok",
   "skills": [
@@ -9948,8 +9948,8 @@
    "repo": "HKUDS/CLI-Anything",
    "stars": 68818
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-20T10:05:15Z",
   "result": "ok",
   "skills": [
@@ -9981,8 +9981,8 @@
    "repo": "HKUDS/Vibe-Trading",
    "stars": 42831
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T03:35:59Z",
   "result": "ok",
   "skills": [
@@ -10374,8 +10374,8 @@
    "repo": "HeshamFS/materials-simulation-skills",
    "stars": 95
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-15T21:00:24Z",
   "result": "ok",
   "skills": [
@@ -11197,8 +11197,8 @@
    "repo": "Infrasity-Labs/dev-gtm-claude-skills",
    "stars": 197
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-23T05:56:52Z",
   "result": "ok",
   "skills": [
@@ -11433,8 +11433,8 @@
   "result": "rejected:no_valid_skill"
  },
  "J-nowcow/awesome-korean-agent-skills": {
-  "checked_commit": "e218e475518bf15bef6c31b46f0ee91f3d3ae4df",
-  "checked_on": "2026-12-25",
+  "checked_commit": "18f767498d564318920e02bbec55b6697c0d12de",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -11444,12 +11444,12 @@
    "fork": false,
    "license": "CC0-1.0",
    "owner": "J-nowcow",
-   "pushed_at": "2026-12-25T12:08:04Z",
+   "pushed_at": "2026-12-26T11:39:33Z",
    "repo": "J-nowcow/awesome-korean-agent-skills",
    "stars": 60
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T12:08:04Z",
+  "pushed_at": "2026-12-26T11:39:33Z",
   "result": "rejected:no_valid_skill"
  },
  "JSONbored/awesome-claude": {
@@ -11970,8 +11970,8 @@
    "repo": "Jakeschincariol/master-skills",
    "stars": 216
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-04T15:24:36Z",
   "result": "ok",
   "skills": [
@@ -12229,8 +12229,8 @@
    "repo": "Jakeschincariol/whale-skill",
    "stars": 145
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-06T01:43:24Z",
   "result": "ok",
   "skills": [
@@ -12334,8 +12334,8 @@
    "repo": "Jakubantalik/transitions.dev",
    "stars": 7702
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T09:04:57Z",
   "result": "ok",
   "skills": [
@@ -12603,8 +12603,8 @@
    "repo": "Jaycheng1103/chatgpt-video-editing-skills",
    "stars": 644
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-24T03:59:03Z",
   "result": "ok",
   "skills": [
@@ -13198,8 +13198,8 @@
    "repo": "JimLiu/open-artifact",
    "stars": 839
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T20:58:40Z",
   "result": "ok",
   "skills": [
@@ -13363,8 +13363,8 @@
   "result": "rejected:no_valid_skill"
  },
  "JuneYaooo/rea-video": {
-  "checked_commit": "f5226aeb83968d03dc2f6a557e119accb34c44e9",
-  "checked_on": "2026-12-24",
+  "checked_commit": "4a71890a2bf7bcb446997f25d1e86001f626aa46",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -13374,12 +13374,12 @@
    "fork": false,
    "license": "Apache-2.0",
    "owner": "JuneYaooo",
-   "pushed_at": "2026-12-24T03:30:24Z",
+   "pushed_at": "2026-12-25T13:13:32Z",
    "repo": "JuneYaooo/rea-video",
-   "stars": 21558
+   "stars": 21961
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T03:30:24Z",
+  "pushed_at": "2026-12-25T13:13:32Z",
   "result": "ok",
   "skills": [
    {
@@ -13663,8 +13663,8 @@
   ]
  },
  "KKKKhazix/human-writing": {
-  "checked_commit": "288297b6c2d9b6df23e0ceb64888443f15cfbcc3",
-  "checked_on": "2026-12-01",
+  "checked_commit": "1252d4d4256fb02c32efd477e1e944f667461596",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -13674,12 +13674,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "KKKKhazix",
-   "pushed_at": "2026-11-15T14:19:27Z",
+   "pushed_at": "2026-12-26T11:28:34Z",
    "repo": "KKKKhazix/human-writing",
-   "stars": 4818
+   "stars": 5110
   },
   "missing_builds": 0,
-  "pushed_at": "2026-11-15T14:19:27Z",
+  "pushed_at": "2026-12-26T11:28:34Z",
   "result": "ok",
   "skills": [
    {
@@ -13690,8 +13690,8 @@
   ]
  },
  "KKKKhazix/khazix-skills": {
-  "checked_commit": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
-  "checked_on": "2026-12-10",
+  "checked_commit": "ccc441b85914c02d72455ab00bbe0e79b755dcb3",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -13701,12 +13701,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "KKKKhazix",
-   "pushed_at": "2026-12-09T21:52:01Z",
+   "pushed_at": "2026-12-26T11:28:38Z",
    "repo": "KKKKhazix/khazix-skills",
-   "stars": 23194
+   "stars": 24695
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-09T21:52:01Z",
+  "pushed_at": "2026-12-26T11:28:38Z",
   "result": "ok",
   "skills": [
    {
@@ -13815,8 +13815,8 @@
    "repo": "KaguraNanaga/document-format-skills",
    "stars": 242
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-26T15:04:11Z",
   "result": "ok",
   "skills": [
@@ -13843,8 +13843,8 @@
    "repo": "KehanLiu/anim-slides",
    "stars": 103
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T19:03:15Z",
   "result": "ok",
   "skills": [
@@ -13934,8 +13934,8 @@
    "repo": "Kevin7Qi/codex-collab",
    "stars": 100
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-29T12:51:05Z",
   "result": "ok",
   "skills": [
@@ -13962,8 +13962,8 @@
    "repo": "KeygraphHQ/shannon",
    "stars": 53302
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-02T09:11:25Z",
   "result": "ok",
   "skills": [
@@ -13976,8 +13976,8 @@
   ]
  },
  "Klotzkette/claude-fuer-deutsches-recht": {
-  "checked_commit": "c318cf014e318865c8c01b4daa70d27baa67c78b",
-  "checked_on": "2026-12-23",
+  "checked_commit": "31a903c5321f4372678ee7e5425416b63159ace3",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -13987,12 +13987,12 @@
    "fork": false,
    "license": "Apache-2.0",
    "owner": "Klotzkette",
-   "pushed_at": "2026-12-22T20:55:38Z",
+   "pushed_at": "2026-12-25T19:59:25Z",
    "repo": "Klotzkette/claude-fuer-deutsches-recht",
-   "stars": 2075
+   "stars": 2079
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-22T20:55:38Z",
+  "pushed_at": "2026-12-25T19:59:25Z",
   "result": "rejected:tree_too_large"
  },
  "KnowifyLab/Understand-Anything": {
@@ -14141,8 +14141,8 @@
    "repo": "LB623/no-negative-echo",
    "stars": 968
   },
-  "missing_builds": 15,
-  "missing_day": "2026-12-25",
+  "missing_builds": 16,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-31T02:20:48Z",
   "result": "ok",
   "skills": [
@@ -14289,8 +14289,8 @@
    "repo": "LOGIN-TB/claude-skills",
    "stars": 89
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-16T18:31:07Z",
   "result": "ok",
   "skills": [
@@ -14896,8 +14896,8 @@
    "repo": "LifelongLazyLearner/qu-ai-wei",
    "stars": 797
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T09:19:21Z",
   "result": "ok",
   "skills": [
@@ -15169,8 +15169,8 @@
   ]
  },
  "LinklyAI/best-skills": {
-  "checked_commit": "575ba5e76a22b1b14787793488fcdbc8829c2597",
-  "checked_on": "2026-12-25",
+  "checked_commit": "d4d0815b12bfcedb1b44dc2375edfd4275e0e064",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -15180,12 +15180,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "LinklyAI",
-   "pushed_at": "2026-12-25T01:05:59Z",
+   "pushed_at": "2026-12-26T09:30:43Z",
    "repo": "LinklyAI/best-skills",
    "stars": 869
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T01:05:59Z",
+  "pushed_at": "2026-12-26T09:30:43Z",
   "result": "rejected:no_license"
  },
  "LinklyAI/linkly-ai-skills": {
@@ -15394,8 +15394,8 @@
   "result": "rejected:no_valid_skill"
  },
  "MIKOTOKAWAII25/local-ai-code-assistant": {
-  "checked_commit": "bd5a60d5803084dfd3c4e31f04013669bdc1186c",
-  "checked_on": "2026-12-25",
+  "checked_commit": "1f4c3b984b84cfbd96f92fc1439e77a8c193f596",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -15405,12 +15405,12 @@
    "fork": false,
    "license": null,
    "owner": "MIKOTOKAWAII25",
-   "pushed_at": "2026-12-25T08:44:14Z",
+   "pushed_at": "2026-12-26T07:59:39Z",
    "repo": "MIKOTOKAWAII25/local-ai-code-assistant",
    "stars": 125
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:44:14Z",
+  "pushed_at": "2026-12-26T07:59:39Z",
   "result": "rejected:no_valid_skill"
  },
  "MaJerle/c-code-style": {
@@ -15429,8 +15429,8 @@
    "repo": "MaJerle/c-code-style",
    "stars": 1360
   },
-  "missing_builds": 14,
-  "missing_day": "2026-12-25",
+  "missing_builds": 15,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-24T08:31:10Z",
   "result": "ok",
   "skills": [
@@ -15541,8 +15541,8 @@
    "repo": "Masriyan/Claude-Code-CyberSecurity-Skill",
    "stars": 619
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-20T02:54:51Z",
   "result": "ok",
   "skills": [
@@ -16196,8 +16196,8 @@
    "repo": "MervinPraison/PraisonAI",
    "stars": 10239
   },
-  "missing_builds": 11,
-  "missing_day": "2026-12-25",
+  "missing_builds": 12,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-13T18:15:15Z",
   "result": "ok",
   "skills": [
@@ -16836,8 +16836,8 @@
    "repo": "MiniMax-AI/minimax-code",
    "stars": 3305
   },
-  "missing_builds": 13,
-  "missing_day": "2026-12-25",
+  "missing_builds": 14,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T12:31:08Z",
   "result": "ok",
   "skills": [
@@ -17101,8 +17101,8 @@
   ]
  },
  "Misakago/langcore-live2d-studio": {
-  "checked_commit": "fd6b4a50d5a73c5b10b050359ade53076db924a8",
-  "checked_on": "2026-12-25",
+  "checked_commit": "b1b7c86a5f4e8f4a1a8e6a8fc03d8c58e74c2829",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -17112,12 +17112,12 @@
    "fork": false,
    "license": "AGPL-3.0",
    "owner": "Misakago",
-   "pushed_at": "2026-12-25T08:49:26Z",
+   "pushed_at": "2026-12-26T11:21:44Z",
    "repo": "Misakago/langcore-live2d-studio",
-   "stars": 4047
+   "stars": 4095
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:49:26Z",
+  "pushed_at": "2026-12-26T11:21:44Z",
   "result": "ok",
   "skills": [
    {
@@ -17591,8 +17591,8 @@
    "repo": "NVIDIA/NOCA",
    "stars": 10126
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T04:48:08Z",
   "result": "ok",
   "skills": [
@@ -17759,8 +17759,8 @@
    "repo": "NVIDIA/physicsnemo",
    "stars": 4246
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-19T18:06:23Z",
   "result": "ok",
   "skills": [
@@ -17958,8 +17958,8 @@
    "repo": "NakaokaRei/SwiftAutoGUI",
    "stars": 96
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-08T23:59:30Z",
   "result": "ok",
   "skills": [
@@ -18268,8 +18268,8 @@
    "repo": "NousResearch/hermes-agent",
    "stars": 273031
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-16T01:07:55Z",
   "result": "ok",
   "skills": [
@@ -18570,8 +18570,8 @@
    "repo": "OdradekAI/bundles-forge",
    "stars": 225
   },
-  "missing_builds": 17,
-  "missing_day": "2026-12-25",
+  "missing_builds": 18,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-04-27T02:13:58Z",
   "result": "ok",
   "skills": [
@@ -19204,8 +19204,8 @@
    "repo": "OpenMontageInc/OpenMontage",
    "stars": 87047
   },
-  "missing_builds": 11,
-  "missing_day": "2026-12-25",
+  "missing_builds": 12,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T17:44:34Z",
   "result": "ok",
   "skills": [
@@ -19532,8 +19532,8 @@
    "repo": "Optim-Agent/optim-agent",
    "stars": 798
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-14T19:09:11Z",
   "result": "ok",
   "skills": [
@@ -20546,8 +20546,8 @@
    "repo": "Pluviobyte/saas-growth-agents",
    "stars": 562
   },
-  "missing_builds": 15,
-  "missing_day": "2026-12-25",
+  "missing_builds": 16,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-10T14:18:47Z",
   "result": "ok",
   "skills": [
@@ -20997,8 +20997,8 @@
   "result": "rejected:no_valid_skill"
  },
  "Raymondhou0917/speak-human-tw": {
-  "checked_commit": "3d6816ba6bc1e0b5e054639b50eb08cad76a5884",
-  "checked_on": "2026-12-25",
+  "checked_commit": "2a0f249c4662c6c57dae1be98a35ddd62ca3ceb2",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "master",
   "meta": {
@@ -21008,12 +21008,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "Raymondhou0917",
-   "pushed_at": "2026-12-25T05:31:35Z",
+   "pushed_at": "2026-12-26T05:28:35Z",
    "repo": "Raymondhou0917/speak-human-tw",
-   "stars": 1300
+   "stars": 1303
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T05:31:35Z",
+  "pushed_at": "2026-12-26T05:28:35Z",
   "result": "ok",
   "skills": [
    {
@@ -21444,8 +21444,8 @@
    "repo": "Rune-kit/rune",
    "stars": 96
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T16:16:41Z",
   "result": "ok",
   "skills": [
@@ -21623,6 +21623,26 @@
    }
   ]
  },
+ "RxinnotRstar/Rxinns-video-museum": {
+  "checked_commit": "4d094f8504fe800d8bde184338d5abd1c3b939df",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2021-05-20T17:31:25Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": null,
+   "owner": "RxinnotRstar",
+   "pushed_at": "2026-12-26T00:30:47Z",
+   "repo": "RxinnotRstar/Rxinns-video-museum",
+   "stars": 5960
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-26T00:30:47Z",
+  "result": "rejected:no_valid_skill"
+ },
  "Ryze-AI-Adgent/marketing-engineering-skills": {
   "checked_commit": "401a57013da497525d83d044824510c62a2d079e",
   "checked_on": "2026-12-24",
@@ -21721,8 +21741,8 @@
    "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
    "stars": 10736
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-27T08:57:55Z",
   "result": "ok",
   "skills": [
@@ -22244,8 +22264,8 @@
    "repo": "SeanJ1ang/design-judge-skills",
    "stars": 708
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-24T04:08:53Z",
   "result": "ok",
   "skills": [
@@ -22342,8 +22362,8 @@
    "repo": "Servosity/msp-skills",
    "stars": 90
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-28T10:30:15Z",
   "result": "ok",
   "skills": [
@@ -22591,7 +22611,8 @@
    "repo": "ShrugYu/game-client-to-server-reverse",
    "stars": 112
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T11:04:11Z",
   "result": "ok",
   "skills": [
@@ -22619,8 +22640,8 @@
    "repo": "Shubhamkumartrichy/claude-trading-skills-india",
    "stars": 104
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-13T04:56:04Z",
   "result": "ok",
   "skills": [
@@ -23164,8 +23185,8 @@
    "repo": "SponsioLabs/Sponsio",
    "stars": 456
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T17:34:16Z",
   "result": "ok",
   "skills": [
@@ -23742,8 +23763,8 @@
    "repo": "TanStack/cli",
    "stars": 1308
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-20T01:31:10Z",
   "result": "ok",
   "skills": [
@@ -23790,8 +23811,8 @@
    "repo": "TechNomadCode/AI-Product-Development-Toolkit",
    "stars": 1071
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-17T07:36:06Z",
   "result": "ok",
   "skills": [
@@ -24193,8 +24214,8 @@
    "repo": "TheGoat395/Codex-Skills",
    "stars": 140
   },
-  "missing_builds": 19,
-  "missing_day": "2026-12-25",
+  "missing_builds": 20,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-22T03:33:58Z",
   "result": "ok",
   "skills": [
@@ -24547,8 +24568,8 @@
   "result": "rejected:tree_too_large"
  },
  "Thysrael/Horizon": {
-  "checked_commit": "0f4297150b605596d74cb805729aec12cf0d0490",
-  "checked_on": "2026-12-25",
+  "checked_commit": "77af304fd3e4a2c5f8dbe06e88e22ff71318e834",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -24558,12 +24579,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "Thysrael",
-   "pushed_at": "2026-12-25T09:02:46Z",
+   "pushed_at": "2026-12-26T09:38:59Z",
    "repo": "Thysrael/Horizon",
-   "stars": 17499
+   "stars": 18740
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T09:02:46Z",
+  "pushed_at": "2026-12-26T09:38:59Z",
   "result": "ok",
   "skills": [
    {
@@ -24750,8 +24771,8 @@
    "repo": "Tracer-Cloud/opensre",
    "stars": 18091
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-04T05:53:36Z",
   "result": "ok",
   "skills": [
@@ -25088,7 +25109,7 @@
  },
  "UnderleveledBuilder/awesome-short-drama-skills": {
   "checked_commit": "cd638283495b52b02872c8d139fc2277ed1339a5",
-  "checked_on": "2026-12-22",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -25098,12 +25119,12 @@
    "fork": false,
    "license": "CC0-1.0",
    "owner": "UnderleveledBuilder",
-   "pushed_at": "2026-12-22T00:00:51Z",
+   "pushed_at": "2026-12-25T21:29:26Z",
    "repo": "UnderleveledBuilder/awesome-short-drama-skills",
-   "stars": 3662
+   "stars": 3739
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-22T00:00:51Z",
+  "pushed_at": "2026-12-25T21:29:26Z",
   "result": "ok",
   "skills": [
    {
@@ -25379,8 +25400,8 @@
    "repo": "Varnan-Tech/opendirectory",
    "stars": 722
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-17T10:01:21Z",
   "result": "ok",
   "skills": [
@@ -25707,8 +25728,8 @@
   ]
  },
  "Vitorlindo201/Themata-Claude-Scribe": {
-  "checked_commit": "0763cb27e7f624be8060970c7f486ab2f9deaa8c",
-  "checked_on": "2026-12-25",
+  "checked_commit": "8091b9b632d59ea51dba5c4de2bf5c639c040c3d",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -25718,12 +25739,12 @@
    "fork": false,
    "license": null,
    "owner": "Vitorlindo201",
-   "pushed_at": "2026-12-25T09:48:14Z",
+   "pushed_at": "2026-12-26T08:26:30Z",
    "repo": "Vitorlindo201/Themata-Claude-Scribe",
    "stars": 117
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T09:48:14Z",
+  "pushed_at": "2026-12-26T08:26:30Z",
   "result": "rejected:no_valid_skill"
  },
  "VoltAgent/awesome-agent-skills": {
@@ -26105,8 +26126,8 @@
   "result": "rejected:no_valid_skill"
  },
  "WenyuChiou/awesome-agentic-ai-zh": {
-  "checked_commit": "cddbb5c5e2136f2332a1d217cdac5fd081c092d2",
-  "checked_on": "2026-12-25",
+  "checked_commit": "a4a0f509be6254b5ac8747214d07e7f08d3305e4",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -26116,12 +26137,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "WenyuChiou",
-   "pushed_at": "2026-12-24T14:32:49Z",
+   "pushed_at": "2026-12-26T07:02:01Z",
    "repo": "WenyuChiou/awesome-agentic-ai-zh",
-   "stars": 9350
+   "stars": 9357
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T14:32:49Z",
+  "pushed_at": "2026-12-26T07:02:01Z",
   "result": "ok",
   "skills": [
    {
@@ -26200,6 +26221,33 @@
     "description": "Design original, ultra-high-density publication-grade scientific figures (Nature, Science, NeurIPS, CVPR, ICLR, ICML, KDD, SIGGRAPH, OSDI, SOSP, ISCA, RSS) as 100% natively editable .drawio files plus ultra-HD 3x/4x PNG, cropped LaTeX vector PDF, and standalone SVG deliverables. Supports full paper/",
     "name": "drawio-diagram-builder",
     "path": "skills/drawio-diagram-builder/SKILL.md"
+   }
+  ]
+ },
+ "WinkLore/cartoon-shorts-kit": {
+  "checked_commit": "168c53569d7c27954de164ecb1cb3d7e1672560f",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2026-12-12T18:06:27Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": "MIT",
+   "owner": "WinkLore",
+   "pushed_at": "2026-12-13T09:46:34Z",
+   "repo": "WinkLore/cartoon-shorts-kit",
+   "stars": 220
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-13T09:46:34Z",
+  "result": "ok",
+  "skills": [
+   {
+    "description": "Make vertical 55-70 s story shorts (1080x1920, 30 fps) of flat 2D \"card\" characters inside a detailed painted 3D world, with narration, word-by-word subtitles, very quiet music and sound effects on the frame, rendered with three.js inside Remotion. Use it when the user asks for a cartoon short or ve",
+    "name": "cartoon-shorts-kit",
+    "path": "SKILL.md"
    }
   ]
  },
@@ -26286,8 +26334,8 @@
    "repo": "Wunderlandmedia/launchworthy",
    "stars": 95
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-08T09:22:09Z",
   "result": "ok",
   "skills": [
@@ -27082,8 +27130,8 @@
    "repo": "ZhuLinsen/daily_stock_analysis",
    "stars": 77886
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-20T20:35:37Z",
   "result": "ok",
   "skills": [
@@ -27306,8 +27354,8 @@
    "repo": "aaaronmiller/create-viral-content",
    "stars": 108
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T19:06:19Z",
   "result": "ok",
   "skills": [
@@ -27483,8 +27531,8 @@
   ]
  },
  "aannoo/hcom": {
-  "checked_commit": "47e6d9f94618e695f2e6125c2fe1553149dd62eb",
-  "checked_on": "2026-12-03",
+  "checked_commit": "b89a8768c50d36f9d93a0f76b0d75de103b65e85",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -27494,12 +27542,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "aannoo",
-   "pushed_at": "2026-11-28T22:30:50Z",
+   "pushed_at": "2026-12-26T05:24:58Z",
    "repo": "aannoo/hcom",
-   "stars": 687
+   "stars": 741
   },
   "missing_builds": 0,
-  "pushed_at": "2026-11-28T22:30:50Z",
+  "pushed_at": "2026-12-26T05:24:58Z",
   "result": "ok",
   "skills": [
    {
@@ -28324,8 +28372,8 @@
    "repo": "adriannoes/awesome-agentic-ai",
    "stars": 112
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-06T05:03:54Z",
   "result": "ok",
   "skills": [
@@ -28608,8 +28656,8 @@
    "repo": "affaan-m/ECC",
    "stars": 326027
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-21T12:51:29Z",
   "result": "ok",
   "skills": [
@@ -29121,8 +29169,8 @@
    "repo": "agentsope/SkillAlchemy",
    "stars": 512
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-08T07:33:29Z",
   "result": "ok",
   "skills": [
@@ -29581,8 +29629,8 @@
    "repo": "aibox22/readmeX",
    "stars": 660
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-12T09:58:35Z",
   "result": "ok",
   "skills": [
@@ -30098,8 +30146,8 @@
   ]
  },
  "aiskillstore/marketplace": {
-  "checked_commit": "1beea106bfc44eb1234159ec60a5b3de34c086ae",
-  "checked_on": "2026-12-25",
+  "checked_commit": "dd3b1f25fa29dff67b9840c62603457bd300ac3d",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -30109,12 +30157,12 @@
    "fork": false,
    "license": null,
    "owner": "aiskillstore",
-   "pushed_at": "2026-12-25T10:09:22Z",
+   "pushed_at": "2026-12-26T09:22:21Z",
    "repo": "aiskillstore/marketplace",
    "stars": 518
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T10:09:22Z",
+  "pushed_at": "2026-12-26T09:22:21Z",
   "result": "rejected:tree_too_large"
  },
  "aiwithremy/claude-skills-llm-council": {
@@ -30263,8 +30311,8 @@
    "repo": "aklofas/kicad-happy",
    "stars": 2109
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-20T07:45:04Z",
   "result": "ok",
   "skills": [
@@ -30354,7 +30402,7 @@
  },
  "akto-api-security/akto": {
   "checked_commit": "5dde3e72d4cf7703bb030acc9dd0a771797eec82",
-  "checked_on": "2026-12-25",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "master",
   "meta": {
@@ -30364,12 +30412,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "akto-api-security",
-   "pushed_at": "2026-12-24T18:41:47Z",
+   "pushed_at": "2026-12-26T09:49:54Z",
    "repo": "akto-api-security/akto",
    "stars": 1565
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T18:41:47Z",
+  "pushed_at": "2026-12-26T09:49:54Z",
   "result": "rejected:no_valid_skill"
  },
  "alchaincyf/agent-skills-orange-book": {
@@ -31528,8 +31576,8 @@
    "repo": "alibaba-flyai/flyai-skill",
    "stars": 1301
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T02:23:27Z",
   "result": "ok",
   "skills": [
@@ -31883,8 +31931,8 @@
   ]
  },
  "alookai/alook": {
-  "checked_commit": "95c218e1d65306eaea4c09c287546a21e6acf09b",
-  "checked_on": "2026-12-25",
+  "checked_commit": "ff11748f9821ed2f4d234ea2a2f1b2204002e23b",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -31894,12 +31942,12 @@
    "fork": false,
    "license": "Apache-2.0",
    "owner": "alookai",
-   "pushed_at": "2026-12-25T12:06:58Z",
+   "pushed_at": "2026-12-26T11:34:00Z",
    "repo": "alookai/alook",
-   "stars": 1700
+   "stars": 1703
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T12:06:58Z",
+  "pushed_at": "2026-12-26T11:34:00Z",
   "result": "rejected:no_valid_skill"
  },
  "amElnagdy/delegate-skills": {
@@ -32481,8 +32529,8 @@
    "repo": "andrewyng/openworker",
    "stars": 21121
   },
-  "missing_builds": 18,
-  "missing_day": "2026-12-25",
+  "missing_builds": 19,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-04T06:07:15Z",
   "result": "ok",
   "skills": [
@@ -33015,6 +33063,26 @@
     "path": "skills/vue/SKILL.md"
    }
   ]
+ },
+ "anthropics/claude-code-action": {
+  "checked_commit": "a1c1ca95b1c7d4bc259239f197fef687e3c00ebf",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2025-05-19T15:26:50Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": "MIT",
+   "owner": "anthropics",
+   "pushed_at": "2026-12-24T04:04:43Z",
+   "repo": "anthropics/claude-code-action",
+   "stars": 10844
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-24T04:04:43Z",
+  "result": "rejected:no_valid_skill"
  },
  "anthropics/sandbox-runtime": {
   "checked_commit": "47408b1994099a3c42dbb849e95d225dbfabaf2b",
@@ -33886,8 +33954,8 @@
    "repo": "arla6ka/design.how",
    "stars": 661
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-18T05:56:27Z",
   "result": "ok",
   "skills": [
@@ -34141,8 +34209,8 @@
    "repo": "artemchuikin/youtube-skills",
    "stars": 137
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T14:24:26Z",
   "result": "ok",
   "skills": [
@@ -34747,8 +34815,8 @@
    "repo": "athola/claude-night-market",
    "stars": 361
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-22T05:47:05Z",
   "result": "ok",
   "skills": [
@@ -35079,8 +35147,8 @@
   ]
  },
  "atomicstrata/llm-wiki-compiler": {
-  "checked_commit": "e38b7d9483695ac7c2dd338804209b8a509eaf07",
-  "checked_on": "2026-12-25",
+  "checked_commit": "9eec14a03ae4da565af7c8d5453f57827e3c6cb9",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -35090,12 +35158,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "atomicstrata",
-   "pushed_at": "2026-12-25T12:07:32Z",
+   "pushed_at": "2026-12-26T10:56:04Z",
    "repo": "atomicstrata/llm-wiki-compiler",
-   "stars": 2351
+   "stars": 2352
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T12:07:32Z",
+  "pushed_at": "2026-12-26T10:56:04Z",
   "result": "ok",
   "skills": [
    {
@@ -35373,8 +35441,8 @@
    "repo": "aws-samples/sample-apex-skills",
    "stars": 106
   },
-  "missing_builds": 6,
-  "missing_day": "2026-12-25",
+  "missing_builds": 7,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T09:10:42Z",
   "result": "ok",
   "skills": [
@@ -35732,8 +35800,8 @@
   ]
  },
  "axtonliu/axton-obsidian-visual-skills": {
-  "checked_commit": "1265976d9746a84858b4b7b42fb86a215aa93de9",
-  "checked_on": "2026-12-01",
+  "checked_commit": "f765f24f16ccdff03b3b42cd8333f51664f264aa",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -35743,12 +35811,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "axtonliu",
-   "pushed_at": "2026-06-26T15:32:40Z",
+   "pushed_at": "2026-12-26T04:11:15Z",
    "repo": "axtonliu/axton-obsidian-visual-skills",
-   "stars": 3692
+   "stars": 3707
   },
   "missing_builds": 0,
-  "pushed_at": "2026-06-26T15:32:40Z",
+  "pushed_at": "2026-12-26T04:11:15Z",
   "result": "ok",
   "skills": [
    {
@@ -35845,8 +35913,8 @@
    "repo": "b1rdmania/hinge-profile-optimizer",
    "stars": 103
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-28T11:32:07Z",
   "result": "ok",
   "skills": [
@@ -36825,8 +36893,8 @@
    "repo": "billpwchan/futu_algo",
    "stars": 631
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T16:46:22Z",
   "result": "ok",
   "skills": [
@@ -38454,8 +38522,8 @@
    "repo": "bybit-exchange/svg-diagram",
    "stars": 684
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-09-03T11:10:15Z",
   "result": "ok",
   "skills": [
@@ -38542,8 +38610,8 @@
    "repo": "caliber-ai-org/ai-setup",
    "stars": 1319
   },
-  "missing_builds": 19,
-  "missing_day": "2026-12-25",
+  "missing_builds": 20,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-09-24T08:29:46Z",
   "result": "ok",
   "skills": [
@@ -38786,8 +38854,8 @@
    "repo": "camilleroux/genart-skill",
    "stars": 202
   },
-  "missing_builds": 14,
-  "missing_day": "2026-12-25",
+  "missing_builds": 15,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-11T03:24:06Z",
   "result": "ok",
   "skills": [
@@ -38959,8 +39027,8 @@
    "repo": "carolinacherry/claude-first-customer-finder-skill",
    "stars": 99
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-18T19:22:22Z",
   "result": "ok",
   "skills": [
@@ -39190,7 +39258,8 @@
    "repo": "ccch1mneyyy/dsh-Go",
    "stars": 76496
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-24T19:10:15Z",
   "result": "ok",
   "skills": [
@@ -39277,7 +39346,8 @@
    "repo": "ccch1mneyyy/dsh-TUI",
    "stars": 9498
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-25T12:00:23Z",
   "result": "ok",
   "skills": [
@@ -40226,8 +40296,8 @@
    "repo": "cjh-solver/MathModeling-Skills-Arsenal",
    "stars": 114
   },
-  "missing_builds": 6,
-  "missing_day": "2026-12-25",
+  "missing_builds": 7,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-20T15:59:19Z",
   "result": "ok",
   "skills": [
@@ -41195,7 +41265,8 @@
    "repo": "cognyai/claude-code-marketing-skills",
    "stars": 120
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-03T13:58:28Z",
   "result": "ok",
   "skills": [
@@ -41514,8 +41585,8 @@
   ]
  },
  "conorluddy/ios-simulator-skill": {
-  "checked_commit": "86fb9ba90a438bd2ee7ab640165bd77da396d941",
-  "checked_on": "2026-12-04",
+  "checked_commit": "56b48ba2dd44d06b35b717033dfabc1aa91b1ad3",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -41525,12 +41596,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "conorluddy",
-   "pushed_at": "2026-11-08T15:21:32Z",
+   "pushed_at": "2026-12-25T22:43:12Z",
    "repo": "conorluddy/ios-simulator-skill",
-   "stars": 1348
+   "stars": 1377
   },
   "missing_builds": 0,
-  "pushed_at": "2026-11-08T15:21:32Z",
+  "pushed_at": "2026-12-25T22:43:12Z",
   "result": "ok",
   "skills": [
    {
@@ -42394,8 +42465,8 @@
    "repo": "danielwh2/sprite-stacking",
    "stars": 2318
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T22:18:44Z",
   "result": "ok",
   "skills": [
@@ -42735,8 +42806,8 @@
   ]
  },
  "datamodel-code-generator/datamodel-code-generator": {
-  "checked_commit": "2dade2879357af417a07ec9f792457ed2ffc49f9",
-  "checked_on": "2026-12-25",
+  "checked_commit": "899c4431a9121c448089ae4e515beffde2627d7d",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -42746,12 +42817,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "datamodel-code-generator",
-   "pushed_at": "2026-12-25T11:25:25Z",
+   "pushed_at": "2026-12-26T03:39:06Z",
    "repo": "datamodel-code-generator/datamodel-code-generator",
-   "stars": 4085
+   "stars": 4083
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T11:25:25Z",
+  "pushed_at": "2026-12-26T03:39:06Z",
   "result": "ok",
   "skills": [
    {
@@ -43657,8 +43728,8 @@
    "repo": "debpalash/VoiceStudio",
    "stars": 132451
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-21T11:50:24Z",
   "result": "ok",
   "skills": [
@@ -43835,8 +43906,8 @@
   "result": "rejected:no_valid_skill"
  },
  "dembrandt/dembrandt": {
-  "checked_commit": "2add5ae76d3d89eae05e546ab64423ad4f205dcf",
-  "checked_on": "2026-12-25",
+  "checked_commit": "bfe539f02d49ab4cd2a274600c292af39a163908",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -43846,12 +43917,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "dembrandt",
-   "pushed_at": "2026-12-24T22:46:13Z",
+   "pushed_at": "2026-12-26T11:05:28Z",
    "repo": "dembrandt/dembrandt",
-   "stars": 4356
+   "stars": 4360
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T22:46:13Z",
+  "pushed_at": "2026-12-26T11:05:28Z",
   "result": "rejected:no_valid_skill"
  },
  "dembrandt/dembrandt-skills": {
@@ -44128,7 +44199,8 @@
    "repo": "devsemih/appstore-review-skill",
    "stars": 114
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T19:36:07Z",
   "result": "ok",
   "skills": [
@@ -44768,8 +44840,8 @@
    "repo": "docker/skills",
    "stars": 687
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T10:42:49Z",
   "result": "ok",
   "skills": [
@@ -44956,8 +45028,8 @@
   ]
  },
  "doorlessai/stickman-video-director": {
-  "checked_commit": "cfe229e4ef6dd36febd540c9af40808a14124ed4",
-  "checked_on": "2026-12-24",
+  "checked_commit": "d21e968649924e6631d2f95ab5f92dfdd8018716",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -44967,12 +45039,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "doorlessai",
-   "pushed_at": "2026-12-24T03:15:29Z",
+   "pushed_at": "2026-12-26T05:23:58Z",
    "repo": "doorlessai/stickman-video-director",
-   "stars": 13480
+   "stars": 14173
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T03:15:29Z",
+  "pushed_at": "2026-12-26T05:23:58Z",
   "result": "ok",
   "skills": [
    {
@@ -46153,8 +46225,8 @@
    "repo": "earendil-works/pi",
    "stars": 129184
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-24T12:22:30Z",
   "result": "ok",
   "skills": [
@@ -46290,8 +46362,8 @@
    "repo": "educlopez/ui-craft",
    "stars": 496
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T12:36:30Z",
   "result": "ok",
   "skills": [
@@ -46495,8 +46567,8 @@
    "repo": "ekar-is/okf-skills",
    "stars": 459
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-26T20:30:55Z",
   "result": "ok",
   "skills": [
@@ -46737,8 +46809,8 @@
    "repo": "elvismdev/claude-wordpress-skills",
    "stars": 244
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2025-11-29T03:57:26Z",
   "result": "ok",
   "skills": [
@@ -47632,8 +47704,8 @@
   "result": "rejected:no_valid_skill"
  },
  "eugeniughelbur/obsidian-second-brain": {
-  "checked_commit": "c90301100650df0bf8f67155c47d9f713194fe6d",
-  "checked_on": "2026-12-24",
+  "checked_commit": "11bb50f310eebe46b11fe2b0b2a9ce89fb1ec8c2",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -47643,12 +47715,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "eugeniughelbur",
-   "pushed_at": "2026-12-23T15:31:54Z",
+   "pushed_at": "2026-12-25T18:45:19Z",
    "repo": "eugeniughelbur/obsidian-second-brain",
-   "stars": 5779
+   "stars": 5791
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-23T15:31:54Z",
+  "pushed_at": "2026-12-25T18:45:19Z",
   "result": "rejected:no_valid_skill"
  },
  "evalstate/fast-agent": {
@@ -47856,8 +47928,8 @@
   ]
  },
  "everyinfra/seo-skills": {
-  "checked_commit": "2b2598bdf014399178d874627ab900c9d939990e",
-  "checked_on": "2026-12-25",
+  "checked_commit": "18eedfd347dd14dbfa16505c758094ab364e1fb1",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -47867,12 +47939,12 @@
    "fork": false,
    "license": "Apache-2.0",
    "owner": "everyinfra",
-   "pushed_at": "2026-12-25T10:29:44Z",
+   "pushed_at": "2026-12-26T09:57:06Z",
    "repo": "everyinfra/seo-skills",
-   "stars": 2268
+   "stars": 2339
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T10:29:44Z",
+  "pushed_at": "2026-12-26T09:57:06Z",
   "result": "ok",
   "skills": [
    {
@@ -48349,8 +48421,8 @@
    "repo": "f/prompts.chat",
    "stars": 180782
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-24T07:09:33Z",
   "result": "ok",
   "skills": [
@@ -48448,8 +48520,8 @@
    "repo": "fahniazz/claude-shorts-skills",
    "stars": 830
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-15T17:22:04Z",
   "result": "ok",
   "skills": [
@@ -48685,8 +48757,8 @@
    "repo": "fastrepl/anarlog",
    "stars": 13918
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-24T11:49:07Z",
   "result": "ok",
   "skills": [
@@ -49645,8 +49717,8 @@
    "repo": "firecrawl/firecrawl",
    "stars": 216451
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-04T04:43:02Z",
   "result": "ok",
   "skills": [
@@ -50067,8 +50139,8 @@
    "repo": "flectar/mail",
    "stars": 3213
   },
-  "missing_builds": 16,
-  "missing_day": "2026-12-25",
+  "missing_builds": 17,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-08T05:37:44Z",
   "result": "ok",
   "skills": [
@@ -50076,6 +50148,33 @@
     "description": "Use when writing, editing, debugging, or reviewing `.slint` UI code, or wiring it to Rust/C++/JS/Python \u2014 the Slint language, layout, compile-time gotchas, interop, and the MCP server for runtime checks.",
     "name": "slint",
     "path": ".agents/skills/slint/SKILL.md"
+   }
+  ]
+ },
+ "flowith-ai/awesome-gpt-6.3-astra": {
+  "checked_commit": "1dd424d66cb6e52defe51ad000e5717389ca0492",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2026-12-12T02:31:50Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": "CC0-1.0",
+   "owner": "flowith-ai",
+   "pushed_at": "2026-12-14T09:13:16Z",
+   "repo": "flowith-ai/awesome-gpt-6.3-astra",
+   "stars": 1067
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-14T09:13:16Z",
+  "result": "ok",
+  "skills": [
+   {
+    "description": "Find real things people made with GPT\u20116.3 Astra (films, games, 3D scenes, UI, data visualizations, agents, code), how they made them, and recipes for the hottest ones, from the Awesome GPT\u20116.3 Astra list. Use when the user wants ideas, inspiration or reference cases for something to make with GPT\u20116.",
+    "name": "gpt-6-3-astra-cases",
+    "path": "skills/gpt-6-3-astra-cases/SKILL.md"
    }
   ]
  },
@@ -50647,8 +50746,8 @@
    "repo": "freestylefly/wesight",
    "stars": 980
   },
-  "missing_builds": 13,
-  "missing_day": "2026-12-25",
+  "missing_builds": 14,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-08T09:25:37Z",
   "result": "ok",
   "skills": [
@@ -51559,8 +51658,8 @@
   "result": "rejected:no_license"
  },
  "geekjourneyx/md2wechat-skill": {
-  "checked_commit": "f5d29d5b2cd664ab2e08b4b1d7d85ed225215ddf",
-  "checked_on": "2026-12-04",
+  "checked_commit": "16090eb24a6b96471a07a8d3a6aee4d72b78741e",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -51570,12 +51669,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "geekjourneyx",
-   "pushed_at": "2026-12-04T03:39:49Z",
+   "pushed_at": "2026-12-25T14:44:30Z",
    "repo": "geekjourneyx/md2wechat-skill",
-   "stars": 3837
+   "stars": 3867
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-04T03:39:49Z",
+  "pushed_at": "2026-12-25T14:44:30Z",
   "result": "rejected:no_license"
  },
  "genspark-ai/genoffice": {
@@ -51957,8 +52056,8 @@
    "repo": "ggml-org/llama.cpp",
    "stars": 137446
   },
-  "missing_builds": 19,
-  "missing_day": "2026-12-25",
+  "missing_builds": 20,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-05T14:06:10Z",
   "result": "ok",
   "skills": [
@@ -53207,6 +53306,26 @@
     "path": "skills/egm/SKILL.md"
    }
   ]
+ },
+ "google/or-tools": {
+  "checked_commit": "017b6e219a35be26bc8ae6ce5b23218e8f606549",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2015-02-21T01:25:35Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": "Apache-2.0",
+   "owner": "google",
+   "pushed_at": "2026-12-24T13:55:36Z",
+   "repo": "google/or-tools",
+   "stars": 15014
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-24T13:55:36Z",
+  "result": "rejected:no_valid_skill"
  },
  "google/skills": {
   "checked_commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
@@ -54666,8 +54785,8 @@
   "result": "rejected:no_valid_skill"
  },
  "hanlulong/awesome-ai-for-economists": {
-  "checked_commit": "b433257902cfab031439d1414dd6bfaf1ee1fef3",
-  "checked_on": "2026-12-25",
+  "checked_commit": "8a539c6ebcffba30e9fb72b3a23c446ac71d68be",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -54677,12 +54796,12 @@
    "fork": false,
    "license": "CC0-1.0",
    "owner": "hanlulong",
-   "pushed_at": "2026-12-25T04:58:36Z",
+   "pushed_at": "2026-12-25T14:31:04Z",
    "repo": "hanlulong/awesome-ai-for-economists",
-   "stars": 770
+   "stars": 771
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T04:58:36Z",
+  "pushed_at": "2026-12-25T14:31:04Z",
   "result": "rejected:no_valid_skill"
  },
  "hanlulong/econ-writing-skill": {
@@ -54700,8 +54819,8 @@
    "repo": "hanlulong/econ-writing-skill",
    "stars": 761
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-07-20T00:11:11Z",
   "result": "ok",
   "skills": [
@@ -54741,8 +54860,8 @@
   ]
  },
  "hardikrana111h-spec/trade-stories-dsl": {
-  "checked_commit": "e269267f19950a83a36aba08333d59057f1478ff",
-  "checked_on": "2026-12-25",
+  "checked_commit": "7df954ebd4ea1e9f95ff7c1cd98b3c37817507d7",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -54752,12 +54871,12 @@
    "fork": false,
    "license": null,
    "owner": "hardikrana111h-spec",
-   "pushed_at": "2026-12-25T08:33:25Z",
+   "pushed_at": "2026-12-25T20:00:35Z",
    "repo": "hardikrana111h-spec/trade-stories-dsl",
    "stars": 111
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:33:25Z",
+  "pushed_at": "2026-12-25T20:00:35Z",
   "result": "rejected:no_valid_skill"
  },
  "harshaneel/humanize": {
@@ -55113,8 +55232,8 @@
   ]
  },
  "hesreallyhim/awesome-claude-code": {
-  "checked_commit": "1a318052456dc94ec255cfce15b9498caa4689d2",
-  "checked_on": "2026-12-25",
+  "checked_commit": "6bcabf013204ccbf9fbfa53eaf7c97998270b870",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -55124,12 +55243,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "hesreallyhim",
-   "pushed_at": "2026-12-25T12:07:59Z",
+   "pushed_at": "2026-12-26T09:05:39Z",
    "repo": "hesreallyhim/awesome-claude-code",
-   "stars": 60718
+   "stars": 60784
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T12:07:59Z",
+  "pushed_at": "2026-12-26T09:05:39Z",
   "result": "rejected:no_valid_skill"
  },
  "heygen-com/hyperframes": {
@@ -55572,8 +55691,8 @@
    "repo": "hindsightai/hindsight",
    "stars": 70757
   },
-  "missing_builds": 13,
-  "missing_day": "2026-12-25",
+  "missing_builds": 14,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T17:32:41Z",
   "result": "ok",
   "skills": [
@@ -56077,8 +56196,8 @@
    "repo": "huangkiki/dailypaper-skills",
    "stars": 1401
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T16:08:35Z",
   "result": "ok",
   "skills": [
@@ -57481,8 +57600,8 @@
   ]
  },
  "ibelick/ui-skills": {
-  "checked_commit": "21136ef31f2d8ba3763a252726be9206237daa32",
-  "checked_on": "2026-12-23",
+  "checked_commit": "01f346c7d581bed9d176d423ec6abd502a924890",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -57492,12 +57611,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "ibelick",
-   "pushed_at": "2026-12-22T20:59:52Z",
+   "pushed_at": "2026-12-26T08:28:36Z",
    "repo": "ibelick/ui-skills",
-   "stars": 12611
+   "stars": 12707
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-22T20:59:52Z",
+  "pushed_at": "2026-12-26T08:28:36Z",
   "result": "rejected:no_valid_skill"
  },
  "icejyzy0430/open-model-workbench": {
@@ -57699,8 +57818,8 @@
   ]
  },
  "ikaijua/Awesome-AITools": {
-  "checked_commit": "d74fccaec84267d10e39c5777a0f1594f5598da4",
-  "checked_on": "2026-12-25",
+  "checked_commit": "1339f7e41a9a1fed8ecdf8ab021f3bf72abc736d",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -57710,12 +57829,12 @@
    "fork": false,
    "license": "CC-BY-4.0",
    "owner": "ikaijua",
-   "pushed_at": "2026-12-24T12:48:36Z",
+   "pushed_at": "2026-12-26T09:59:39Z",
    "repo": "ikaijua/Awesome-AITools",
-   "stars": 6470
+   "stars": 6474
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T12:48:36Z",
+  "pushed_at": "2026-12-26T09:59:39Z",
   "result": "rejected:no_valid_skill"
  },
  "ilang-ai/Imprint": {
@@ -58232,8 +58351,8 @@
    "repo": "inkeep/open-knowledge",
    "stars": 5005
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-14T20:42:35Z",
   "result": "ok",
   "skills": [
@@ -58280,8 +58399,8 @@
   "result": "rejected:no_valid_skill"
  },
  "instavm/coderunner": {
-  "checked_commit": "4b1ab6e8b65cb5f76be513f06fa9e5055fd010a2",
-  "checked_on": "2026-12-25",
+  "checked_commit": "11619eb86ac3749c8c7a1500cd09ba68c7dd0d47",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -58291,12 +58410,12 @@
    "fork": false,
    "license": "Apache-2.0",
    "owner": "instavm",
-   "pushed_at": "2026-12-24T21:10:57Z",
+   "pushed_at": "2026-12-26T09:02:26Z",
    "repo": "instavm/coderunner",
    "stars": 906
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T21:10:57Z",
+  "pushed_at": "2026-12-26T09:02:26Z",
   "result": "ok",
   "skills": [
    {
@@ -58312,8 +58431,8 @@
   ]
  },
  "internet-court/internet-court-skill": {
-  "checked_commit": "7b47cc1d79e1644903b331c55e63c1ae504664b2",
-  "checked_on": "2026-12-17",
+  "checked_commit": "7815f052a9c63e2cd6556718eb5488219593e45e",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -58323,12 +58442,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "internet-court",
-   "pushed_at": "2026-12-17T08:30:57Z",
+   "pushed_at": "2026-12-25T15:59:12Z",
    "repo": "internet-court/internet-court-skill",
-   "stars": 7360
+   "stars": 7390
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-17T08:30:57Z",
+  "pushed_at": "2026-12-25T15:59:12Z",
   "result": "ok",
   "skills": [
    {
@@ -58741,8 +58860,8 @@
    "repo": "jackwener/OpenCLI",
    "stars": 32061
   },
-  "missing_builds": 16,
-  "missing_day": "2026-12-25",
+  "missing_builds": 17,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T08:15:51Z",
   "result": "ok",
   "skills": [
@@ -58808,8 +58927,8 @@
    "repo": "jaechang-hits/SciAgent-Skills",
    "stars": 400
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T00:39:43Z",
   "result": "ok",
   "skills": [
@@ -58994,7 +59113,7 @@
  },
  "jakubkrehel/skills": {
   "checked_commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -59004,12 +59123,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "jakubkrehel",
-   "pushed_at": "2026-12-19T15:30:32Z",
+   "pushed_at": "2026-12-26T08:52:39Z",
    "repo": "jakubkrehel/skills",
-   "stars": 14335
+   "stars": 14624
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-19T15:30:32Z",
+  "pushed_at": "2026-12-26T08:52:39Z",
   "result": "ok",
   "skills": [
    {
@@ -60369,8 +60488,8 @@
   ]
  },
  "joe-shenouda/awesome-cyber-skills": {
-  "checked_commit": "0e9d2238796080b09f68e688c2a96eac6ba2ddb8",
-  "checked_on": "2026-12-24",
+  "checked_commit": "fdd40208505b53b4f8de6fc95e0e2e6bdd45d3b5",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -60380,12 +60499,12 @@
    "fork": false,
    "license": "CC0-1.0",
    "owner": "joe-shenouda",
-   "pushed_at": "2026-12-24T11:08:12Z",
+   "pushed_at": "2026-12-26T00:05:35Z",
    "repo": "joe-shenouda/awesome-cyber-skills",
-   "stars": 4886
+   "stars": 4892
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T11:08:12Z",
+  "pushed_at": "2026-12-26T00:05:35Z",
   "result": "rejected:no_valid_skill"
  },
  "joetawil7/first-pass": {
@@ -60868,8 +60987,8 @@
    "repo": "juyterman1000/entroly",
    "stars": 489
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T16:54:43Z",
   "result": "ok",
   "skills": [
@@ -60960,8 +61079,8 @@
   ]
  },
  "kajisho5/ffmpeg-skill": {
-  "checked_commit": "1613a319640d3c7795ead88772e50317bb980723",
-  "checked_on": "2026-12-25",
+  "checked_commit": "a7c5c7edcdd59faa491ee4442dddef43372132a8",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -60971,41 +61090,16 @@
    "fork": false,
    "license": "MIT",
    "owner": "kajisho5",
-   "pushed_at": "2026-12-24T14:30:37Z",
+   "pushed_at": "2026-12-26T11:36:09Z",
    "repo": "kajisho5/ffmpeg-skill",
-   "stars": 18698
+   "stars": 18776
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T14:30:37Z",
+  "pushed_at": "2026-12-26T11:36:09Z",
   "result": "ok",
   "skills": [
    {
-    "description": "Generate GitHub Actions CI/CD pipeline configurations for automated building and testing of library and package projects. Use when creating or updating CI workflows for npm packages, Python packages, Go modules, Rust crates, or other library projects that need automated build and test pipelines. Inc",
-    "name": "ci-pipeline-synthesizer",
-    "path": ".claude/skills/ci-pipeline-synthesizer/SKILL.md"
-   },
-   {
-    "description": "Resolve conflicts and merges when several branches are open against one repo at the same time \u2014 the hotspot files every change must touch (registry manifests, a single version field, shared tool config, one aggregated test module, tracked build output), union-vs-recompute-vs-rebuild as three differe",
-    "name": "concurrent-branches",
-    "path": ".claude/skills/concurrent-branches/SKILL.md"
-   },
-   {
-    "description": "Run the CI gate on your machine so it agrees with the runner \u2014 deriving the exact command, paths, markers, and env from the workflow file instead of the Makefile, unblocking gate steps that short-circuit and hide the next failure, pinning the linter version CI resolves, building the interpreter/tool",
-    "name": "reproducing-ci-locally",
-    "path": ".claude/skills/reproducing-ci-locally/SKILL.md"
-   },
-   {
-    "description": "Confirms what a third-party library, remote API, build backend, or scraped document actually does before writing code that depends on it \u2014 throwaway probes that run in seconds, permissive clients that forward wrong arguments instead of rejecting them, per-endpoint docs that don't generalize, respons",
-    "name": "verifying-external-behavior",
-    "path": ".claude/skills/verifying-external-behavior/SKILL.md"
-   },
-   {
-    "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUF",
-    "name": "ffmpeg-skill",
-    "path": "SKILL.md"
-   },
-   {
-    "description": "Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness, HDR to SDR, platform exports and checks. Use whenever the user mentions a video or audio file (mp4, mov, wav, m4a), footage, captions, a reel or short, YouTube/TikTok delivery, LUF",
+    "description": "Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that follows a face, captions and subtitle files (from a file or from the speech), text, music, noise and hum removal, loudness, speed, chapters, GIF, thumbnail, smaller files - and turns ",
     "name": "ffmpeg-skill",
     "path": "skills/ffmpeg-skill/SKILL.md"
    }
@@ -61201,8 +61295,8 @@
    "repo": "kaomei/stickman-video-director",
    "stars": 11575
   },
-  "missing_builds": 11,
-  "missing_day": "2026-12-25",
+  "missing_builds": 12,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-13T13:39:52Z",
   "result": "ok",
   "skills": [
@@ -61445,8 +61539,8 @@
    "repo": "kazupon/gunshi",
    "stars": 480
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T05:55:49Z",
   "result": "ok",
   "skills": [
@@ -61806,8 +61900,8 @@
    "repo": "kimlawtech/korean-privacy-terms",
    "stars": 600
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-08-29T13:29:17Z",
   "result": "ok",
   "skills": [
@@ -62226,8 +62320,8 @@
    "repo": "koala73/worldmonitor",
    "stars": 94043
   },
-  "missing_builds": 11,
-  "missing_day": "2026-12-25",
+  "missing_builds": 12,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-13T19:55:13Z",
   "result": "ok",
   "skills": [
@@ -62435,7 +62529,7 @@
  },
  "komako-workshop/stringers": {
   "checked_commit": "b15986ec3b17fd6ddfb86b3cffe04e9b63d9439d",
-  "checked_on": "2026-12-25",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -62445,12 +62539,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "komako-workshop",
-   "pushed_at": "2026-12-25T12:02:53Z",
+   "pushed_at": "2026-12-26T06:34:59Z",
    "repo": "komako-workshop/stringers",
-   "stars": 2219
+   "stars": 2288
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T12:02:53Z",
+  "pushed_at": "2026-12-26T06:34:59Z",
   "result": "ok",
   "skills": [
    {
@@ -62476,8 +62570,8 @@
    "repo": "konglong87/superPM",
    "stars": 103
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-10T11:35:35Z",
   "result": "ok",
   "skills": [
@@ -62947,8 +63041,8 @@
    "repo": "kyy-logs/code-review-gate-skill",
    "stars": 523
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T13:46:35Z",
   "result": "ok",
   "skills": [
@@ -62979,8 +63073,8 @@
    "repo": "l0ng-ai/papr",
    "stars": 607
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-09-23T01:53:32Z",
   "result": "ok",
   "skills": [
@@ -63035,8 +63129,8 @@
    "repo": "langbot-app/LangBot",
    "stars": 23828
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-12T18:45:22Z",
   "result": "ok",
   "skills": [
@@ -63285,8 +63379,8 @@
    "repo": "larchanka/skills",
    "stars": 112
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-16T15:08:17Z",
   "result": "ok",
   "skills": [
@@ -63677,7 +63771,8 @@
    "repo": "leonardomso/rust-skills",
    "stars": 801
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-26T14:56:14Z",
   "result": "ok",
   "skills": [
@@ -64573,8 +64668,8 @@
    "repo": "lllllllama/RigorPilot-Skills",
    "stars": 489
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-20T16:26:17Z",
   "result": "ok",
   "skills": [
@@ -64838,8 +64933,8 @@
   ]
  },
  "lufox-digital/claude-code-marketplace": {
-  "checked_commit": "58166cdb5befba3d94e1195f5d2cb50873fb14ae",
-  "checked_on": "2026-12-21",
+  "checked_commit": "de5e9a61541a301f08f239d2edd1ae2079930ef1",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -64849,12 +64944,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "lufox-digital",
-   "pushed_at": "2026-12-21T08:46:25Z",
+   "pushed_at": "2026-12-26T04:56:32Z",
    "repo": "lufox-digital/claude-code-marketplace",
-   "stars": 100
+   "stars": 101
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-21T08:46:25Z",
+  "pushed_at": "2026-12-26T04:56:32Z",
   "result": "rejected:no_valid_skill"
  },
  "lukasz-madon/awesome-remote-job": {
@@ -64920,8 +65015,8 @@
    "repo": "lynote-ai/ai-tutor",
    "stars": 336
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-14T09:48:38Z",
   "result": "ok",
   "skills": [
@@ -65020,8 +65115,8 @@
   "result": "rejected:no_valid_skill"
  },
  "majiayu000/claude-skill-registry": {
-  "checked_commit": "5f118ac68de2001d238bbb6ba1d3921867ce1e45",
-  "checked_on": "2026-12-25",
+  "checked_commit": "4bbd36a175b761f11b4a4e5fee205e7309583534",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -65031,12 +65126,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "majiayu000",
-   "pushed_at": "2026-12-25T08:37:59Z",
+   "pushed_at": "2026-12-26T11:17:53Z",
    "repo": "majiayu000/claude-skill-registry",
    "stars": 780
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:37:59Z",
+  "pushed_at": "2026-12-26T11:17:53Z",
   "result": "rejected:tree_too_large"
  },
  "majiayu000/spellbook": {
@@ -65528,8 +65623,8 @@
   "result": "rejected:no_valid_skill"
  },
  "masonmosen/muse-video-prompt-skill": {
-  "checked_commit": "e184502501b0c2599117d5b6d1540797922c9792",
-  "checked_on": "2026-12-05",
+  "checked_commit": "fa972597fb282f396078c84d54709ec4e88291e5",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "master",
   "meta": {
@@ -65539,16 +65634,16 @@
    "fork": false,
    "license": "MIT",
    "owner": "masonmosen",
-   "pushed_at": "2026-12-02T03:25:45Z",
+   "pushed_at": "2026-12-26T02:12:55Z",
    "repo": "masonmosen/muse-video-prompt-skill",
-   "stars": 554
+   "stars": 1106
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-02T03:25:45Z",
+  "pushed_at": "2026-12-26T02:12:55Z",
   "result": "ok",
   "skills": [
    {
-    "description": "Prompt engineering workflow skill for Muse built-in video generation (Muse Video): six-part prompt templates \u2192 generation \u2192 multi-segment stitching \u2192 frame verification. Muse \u5185\u7f6e\u89c6\u9891\u63d0\u793a\u8bcd\u5b9e\u6218\uff1a\u5199\u63d0\u793a\u8bcd \u2192 \u751f\u6210 \u2192 \u62fc\u957f\u7247 \u2192 \u62bd\u5e27\u9a8c\u8bc1\u7684\u5b8c\u6574\u95ed\u73af\u3002",
+    "description": "Prompt engineering workflow skill for Muse built-in video generation (Muse Video 2, up to 30s per generation): six-part prompt templates \u2192 generation \u2192 multi-segment stitching \u2192 frame verification. Muse \u5185\u7f6e\u89c6\u9891\u63d0\u793a\u8bcd\u5b9e\u6218\uff1a\u5199\u63d0\u793a\u8bcd \u2192 \u751f\u6210 \u2192 \u62fc\u957f\u7247 \u2192 \u62bd\u5e27\u9a8c\u8bc1\u7684\u5b8c\u6574\u95ed\u73af\u3002",
     "name": "muse-video-prompt-skill",
     "path": "SKILL.md"
    }
@@ -68229,8 +68324,8 @@
    "repo": "microsoft/skills-for-fabric",
    "stars": 1426
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-10T15:05:45Z",
   "result": "ok",
   "skills": [
@@ -68376,8 +68471,8 @@
    "repo": "microsoft/win-dev-skills",
    "stars": 521
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-16T22:06:22Z",
   "result": "ok",
   "skills": [
@@ -68454,8 +68549,8 @@
    "repo": "midasmatterhorn/artcraft-skills",
    "stars": 140
   },
-  "missing_builds": 6,
-  "missing_day": "2026-12-25",
+  "missing_builds": 7,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-15T14:14:06Z",
   "result": "ok",
   "skills": [
@@ -68727,8 +68822,8 @@
   ]
  },
  "mikutyan4/P-Accept": {
-  "checked_commit": "1a7749af153c849b49ecda1ab7c069bd670ae17e",
-  "checked_on": "2026-12-25",
+  "checked_commit": "c0d4e6511ae637e57a9109f83aaf048847cb1aff",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -68738,12 +68833,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "mikutyan4",
-   "pushed_at": "2026-12-25T11:26:18Z",
+   "pushed_at": "2026-12-26T03:51:53Z",
    "repo": "mikutyan4/P-Accept",
-   "stars": 1714
+   "stars": 1738
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T11:26:18Z",
+  "pushed_at": "2026-12-26T03:51:53Z",
   "result": "ok",
   "skills": [
    {
@@ -68788,8 +68883,8 @@
    "repo": "minhnv0807/ai-business-skills",
    "stars": 723
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-05T03:22:33Z",
   "result": "ok",
   "skills": [
@@ -69095,8 +69190,8 @@
    "repo": "mjmirza/app-store-compliance",
    "stars": 11040
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-03T17:44:11Z",
   "result": "ok",
   "skills": [
@@ -69162,7 +69257,8 @@
    "repo": "mlflow/mlflow",
    "stars": 30111
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-25T11:47:13Z",
   "result": "ok",
   "skills": [
@@ -71296,8 +71392,8 @@
    "repo": "mykpono/ultimate-seo-geo",
    "stars": 118
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T03:58:26Z",
   "result": "ok",
   "skills": [
@@ -74129,8 +74225,8 @@
    "repo": "off-grid-ai/skills",
    "stars": 187
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T04:55:28Z",
   "result": "ok",
   "skills": [
@@ -74808,8 +74904,8 @@
    "repo": "op7418/guizang-magi2-skill",
    "stars": 118
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T08:51:31Z",
   "result": "ok",
   "skills": [
@@ -74864,8 +74960,8 @@
    "repo": "op7418/guizang-product-video-skill",
    "stars": 998
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-09T13:47:28Z",
   "result": "ok",
   "skills": [
@@ -75013,8 +75109,8 @@
    "repo": "openaccountants/openaccountants",
    "stars": 523
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T19:15:40Z",
   "result": "ok",
   "skills": [
@@ -75161,8 +75257,8 @@
    "repo": "openai/openai-cookbook",
    "stars": 78093
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-14T01:43:17Z",
   "result": "ok",
   "skills": [
@@ -75199,8 +75295,8 @@
    "repo": "openai/plugins",
    "stars": 11768
   },
-  "missing_builds": 7,
-  "missing_day": "2026-12-25",
+  "missing_builds": 8,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T00:03:26Z",
   "result": "ok",
   "skills": [
@@ -75411,6 +75507,26 @@
     "path": "skills/crabbox/SKILL.md"
    }
   ]
+ },
+ "opendatalab/MinerU": {
+  "checked_commit": "fbf5f21a14ecf328239016a24c4d764c626b4967",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "master",
+  "meta": {
+   "archived": false,
+   "created_at": "2024-02-29T08:52:34Z",
+   "default_branch": "master",
+   "fork": false,
+   "license": "NOASSERTION",
+   "owner": "opendatalab",
+   "pushed_at": "2026-12-26T10:23:30Z",
+   "repo": "opendatalab/MinerU",
+   "stars": 85790
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-26T10:23:30Z",
+  "result": "rejected:no_license"
  },
  "openfate-ai/openfate-mcp": {
   "checked_commit": "610e1ede20f245992b64cdfe11660e7d6a124d74",
@@ -75753,8 +75869,8 @@
    "repo": "oxbshw/watch-skill",
    "stars": 672
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-14T19:55:08Z",
   "result": "ok",
   "skills": [
@@ -76513,8 +76629,8 @@
    "repo": "patch-gg/anymove",
    "stars": 711
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-13T08:43:41Z",
   "result": "ok",
   "skills": [
@@ -76937,8 +77053,8 @@
   ]
  },
  "petergyang/video-explainer": {
-  "checked_commit": "be2f729161585be2482f6a5699e8cfb47da3daeb",
-  "checked_on": "2026-12-06",
+  "checked_commit": "0bf5a6907661d49cd093d2124a5da7a023ea9dec",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -76948,13 +77064,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "petergyang",
-   "pushed_at": "2026-11-25T18:00:55Z",
+   "pushed_at": "2026-12-25T23:47:45Z",
    "repo": "petergyang/video-explainer",
-   "stars": 796
+   "stars": 974
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
-  "pushed_at": "2026-11-25T18:00:55Z",
+  "missing_builds": 0,
+  "pushed_at": "2026-12-25T23:47:45Z",
   "result": "ok",
   "skills": [
    {
@@ -77294,7 +77409,8 @@
    "repo": "pingdotgg/t3code",
    "stars": 111604
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-25T12:10:48Z",
   "result": "ok",
   "skills": [
@@ -78336,7 +78452,8 @@
    "repo": "pydantic/monty",
    "stars": 10024
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-25T09:08:32Z",
   "result": "ok",
   "skills": [
@@ -78500,8 +78617,8 @@
   "result": "rejected:no_valid_skill"
  },
  "qualixar/brief2mp4": {
-  "checked_commit": "149d6115eaa628cf794024479c71e8980b1ceeb6",
-  "checked_on": "2026-12-12",
+  "checked_commit": "3e216bce55b66fa275cef4d116698bd05d1a6efe",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -78511,12 +78628,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "qualixar",
-   "pushed_at": "2026-12-12T19:12:40Z",
+   "pushed_at": "2026-12-25T17:42:26Z",
    "repo": "qualixar/brief2mp4",
-   "stars": 118
+   "stars": 147
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-12T19:12:40Z",
+  "pushed_at": "2026-12-25T17:42:26Z",
   "result": "rejected:no_valid_skill"
  },
  "qufei1993/skills-hub": {
@@ -78851,8 +78968,8 @@
    "repo": "rancher/rancher",
    "stars": 26344
   },
-  "missing_builds": 15,
-  "missing_day": "2026-12-25",
+  "missing_builds": 16,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T18:57:40Z",
   "result": "ok",
   "skills": [
@@ -78898,8 +79015,8 @@
    "repo": "raroque/vibe-security-skill",
    "stars": 1263
   },
-  "missing_builds": 23,
-  "missing_day": "2026-12-25",
+  "missing_builds": 24,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-03-15T07:40:41Z",
   "result": "ok",
   "skills": [
@@ -78911,8 +79028,8 @@
   ]
  },
  "reacher-z/Awesome-REA": {
-  "checked_commit": "19b505b757c08c5e53f36ed693c7beae0c19a2d1",
-  "checked_on": "2026-12-25",
+  "checked_commit": "ad9882ba2d98b5ae2d4f4b9aa08e7a27388d88b7",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -78922,12 +79039,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "reacher-z",
-   "pushed_at": "2026-12-25T09:28:30Z",
+   "pushed_at": "2026-12-26T09:27:09Z",
    "repo": "reacher-z/Awesome-REA",
-   "stars": 4240
+   "stars": 4256
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T09:28:30Z",
+  "pushed_at": "2026-12-26T09:27:09Z",
   "result": "rejected:no_valid_skill"
  },
  "reactive-resume/reactive-resume": {
@@ -79486,8 +79603,8 @@
    "repo": "rizqinrr/viserys-agent",
    "stars": 564
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-08T13:25:38Z",
   "result": "ok",
   "skills": [
@@ -79737,8 +79854,8 @@
    "repo": "roedyrustam/vibes-plug",
    "stars": 129
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-27T03:15:04Z",
   "result": "ok",
   "skills": [
@@ -80270,8 +80387,8 @@
    "repo": "roomi-fields/gemini-notebook-mcp",
    "stars": 251
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T11:18:40Z",
   "result": "ok",
   "skills": [
@@ -81130,8 +81247,8 @@
    "repo": "ruvnet/ruflo",
    "stars": 83734
   },
-  "missing_builds": 15,
-  "missing_day": "2026-12-25",
+  "missing_builds": 16,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T17:06:00Z",
   "result": "ok",
   "skills": [
@@ -81380,8 +81497,8 @@
    "repo": "saksham10arora-dotcom/everything-claude-codex",
    "stars": 155
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-20T10:08:51Z",
   "result": "ok",
   "skills": [
@@ -82567,8 +82684,8 @@
    "repo": "selfishprimate/seekter",
    "stars": 88
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-12T11:02:23Z",
   "result": "ok",
   "skills": [
@@ -82620,8 +82737,8 @@
    "repo": "sentient-agi/EvoSkill",
    "stars": 1328
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-26T06:18:30Z",
   "result": "ok",
   "skills": [
@@ -82685,8 +82802,8 @@
    "repo": "seranking/seo-skills",
    "stars": 224
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T14:23:47Z",
   "result": "ok",
   "skills": [
@@ -84057,8 +84174,8 @@
    "repo": "sfrangulov/claude-code-handbook-ru",
    "stars": 109
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T18:20:14Z",
   "result": "ok",
   "skills": [
@@ -84070,8 +84187,8 @@
   ]
  },
  "shahshrey/awesome-claude-code-mastery": {
-  "checked_commit": "9834294c7a5482cacd69fde66cd7511bde213015",
-  "checked_on": "2026-12-24",
+  "checked_commit": "05e9902584aa0a6c2760274bd70425a4b336bb58",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -84081,12 +84198,12 @@
    "fork": false,
    "license": "CC0-1.0",
    "owner": "shahshrey",
-   "pushed_at": "2026-12-23T17:38:34Z",
+   "pushed_at": "2026-12-25T17:35:09Z",
    "repo": "shahshrey/awesome-claude-code-mastery",
-   "stars": 57
+   "stars": 59
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-23T17:38:34Z",
+  "pushed_at": "2026-12-25T17:35:09Z",
   "result": "rejected:no_valid_skill"
  },
  "shalintripathi/saas-marketing-agents": {
@@ -84242,8 +84359,8 @@
    "repo": "shang-zhu/violin",
    "stars": 1093
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-09-04T00:54:07Z",
   "result": "ok",
   "skills": [
@@ -84711,8 +84828,8 @@
    "repo": "shouldnotappearcalm/a-share-skill",
    "stars": 263
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-11T07:56:40Z",
   "result": "ok",
   "skills": [
@@ -84754,8 +84871,8 @@
   ]
  },
  "sickn33/agentic-awesome-skills": {
-  "checked_commit": "45678770bf069ea32d8d3bbed34496e2ce6f1c74",
-  "checked_on": "2026-12-25",
+  "checked_commit": "750863cdbb8724b6973d95e88911fbe5d76199c0",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -84765,12 +84882,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "sickn33",
-   "pushed_at": "2026-12-25T08:29:48Z",
+   "pushed_at": "2026-12-26T10:48:02Z",
    "repo": "sickn33/agentic-awesome-skills",
-   "stars": 55003
+   "stars": 55130
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:29:48Z",
+  "pushed_at": "2026-12-26T10:48:02Z",
   "result": "rejected:tree_too_large"
  },
  "sidharthrajaram/walle": {
@@ -85151,8 +85268,8 @@
    "repo": "simota/agent-skills",
    "stars": 109
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T18:10:36Z",
   "result": "ok",
   "skills": [
@@ -85889,8 +86006,8 @@
   ]
  },
  "slimeglitch/gryffin-calorai-ventus": {
-  "checked_commit": "95942716e22f7480e50b18c2e14ee59e4a67f491",
-  "checked_on": "2026-12-25",
+  "checked_commit": "1fd2110aa3def58f5b14f11f77557c2f38b7063e",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -85900,12 +86017,12 @@
    "fork": false,
    "license": null,
    "owner": "slimeglitch",
-   "pushed_at": "2026-12-25T09:37:37Z",
+   "pushed_at": "2026-12-26T07:54:02Z",
    "repo": "slimeglitch/gryffin-calorai-ventus",
    "stars": 114
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T09:37:37Z",
+  "pushed_at": "2026-12-26T07:54:02Z",
   "result": "rejected:no_valid_skill"
  },
  "sloemo01/diorama": {
@@ -85944,8 +86061,8 @@
    "repo": "smixs/humanizer-ru",
    "stars": 237
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-09-23T03:07:14Z",
   "result": "ok",
   "skills": [
@@ -86323,8 +86440,8 @@
    "repo": "sno-ai/sno-station-skills",
    "stars": 879
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T17:28:48Z",
   "result": "ok",
   "skills": [
@@ -86941,8 +87058,8 @@
    "repo": "solanabr/ai-kit",
    "stars": 116
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-22T00:01:06Z",
   "result": "ok",
   "skills": [
@@ -86998,8 +87115,8 @@
    "repo": "sparklabx/drawio-ai-kit",
    "stars": 669
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-12T08:48:47Z",
   "result": "ok",
   "skills": [
@@ -87271,8 +87388,8 @@
    "repo": "stablyai/orca",
    "stars": 209753
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-24T12:26:22Z",
   "result": "ok",
   "skills": [
@@ -87963,8 +88080,8 @@
    "repo": "syahiidkamil/Software-Engineer-AI-Agent-Atlas",
    "stars": 407
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-21T01:40:27Z",
   "result": "ok",
   "skills": [
@@ -89210,8 +89327,8 @@
    "repo": "thatrebeccarae/claude-marketing",
    "stars": 240
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-10T00:42:34Z",
   "result": "ok",
   "skills": [
@@ -89430,8 +89547,8 @@
    "repo": "thePlannerIvan/planners-ppt-hell",
    "stars": 250
   },
-  "missing_builds": 18,
-  "missing_day": "2026-12-25",
+  "missing_builds": 19,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-06T08:24:19Z",
   "result": "ok",
   "skills": [
@@ -89470,8 +89587,8 @@
   ]
  },
  "thebodytheory01-commits/final-round-ai-desktop": {
-  "checked_commit": "a0320c779d5fbd2c03c7af033c7f03d1317b55cb",
-  "checked_on": "2026-12-24",
+  "checked_commit": "273fea6afa488d4b999a0093ab182a31b731eca9",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -89481,12 +89598,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "thebodytheory01-commits",
-   "pushed_at": "2026-12-24T07:02:03Z",
+   "pushed_at": "2026-12-26T06:51:29Z",
    "repo": "thebodytheory01-commits/final-round-ai-desktop",
    "stars": 165
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T07:02:03Z",
+  "pushed_at": "2026-12-26T06:51:29Z",
   "result": "rejected:no_valid_skill"
  },
  "theclaymethod/unslop": {
@@ -89504,8 +89621,8 @@
    "repo": "theclaymethod/unslop",
    "stars": 1281
   },
-  "missing_builds": 21,
-  "missing_day": "2026-12-25",
+  "missing_builds": 22,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-14T18:34:06Z",
   "result": "ok",
   "skills": [
@@ -89727,7 +89844,8 @@
    "repo": "thrixel/build-world",
    "stars": 119
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-03T20:00:42Z",
   "result": "ok",
   "skills": [
@@ -89801,8 +89919,8 @@
    "repo": "tikoci/routeros-skills",
    "stars": 99
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-21T13:25:07Z",
   "result": "ok",
   "skills": [
@@ -90634,8 +90752,8 @@
    "repo": "tonylofgren/aurora-smart-home",
    "stars": 115
   },
-  "missing_builds": 3,
-  "missing_day": "2026-12-25",
+  "missing_builds": 4,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-16T21:06:32Z",
   "result": "ok",
   "skills": [
@@ -91170,8 +91288,8 @@
    "repo": "trina-app/trina-ax",
    "stars": 511
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T19:12:26Z",
   "result": "ok",
   "skills": [
@@ -91458,7 +91576,8 @@
    "repo": "truongduy2611/app-store-preflight-skills",
    "stars": 1444
   },
-  "missing_builds": 0,
+  "missing_builds": 1,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-17T09:21:43Z",
   "result": "ok",
   "skills": [
@@ -91636,8 +91755,8 @@
   ]
  },
  "tw93/Kami": {
-  "checked_commit": "e2e167c17a0646d49504cb030e044bc6cf659cb0",
-  "checked_on": "2026-12-05",
+  "checked_commit": "ebb5de6f9ddbbc19b4c3c47156868856ec403800",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -91647,12 +91766,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "tw93",
-   "pushed_at": "2026-12-05T05:45:28Z",
+   "pushed_at": "2026-12-25T23:56:25Z",
    "repo": "tw93/Kami",
-   "stars": 12718
+   "stars": 12895
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-05T05:45:28Z",
+  "pushed_at": "2026-12-25T23:56:25Z",
   "result": "ok",
   "skills": [
    {
@@ -91785,8 +91904,8 @@
    "repo": "twbs/bootstrap",
    "stars": 175539
   },
-  "missing_builds": 2,
-  "missing_day": "2026-12-25",
+  "missing_builds": 3,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-23T06:35:22Z",
   "result": "ok",
   "skills": [
@@ -91868,8 +91987,8 @@
    "repo": "twobirdsfly/Hentai-Park",
    "stars": 17315
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-15T05:46:03Z",
   "result": "ok",
   "skills": [
@@ -92215,8 +92334,8 @@
    "repo": "unclejobs-ai/motion-video-skill",
    "stars": 178
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-17T14:17:22Z",
   "result": "ok",
   "skills": [
@@ -92380,8 +92499,8 @@
    "repo": "unitycatalog/unitycatalog",
    "stars": 3789
   },
-  "missing_builds": 7,
-  "missing_day": "2026-12-25",
+  "missing_builds": 8,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T08:39:51Z",
   "result": "ok",
   "skills": [
@@ -92408,8 +92527,8 @@
    "repo": "unslothai/unsloth",
    "stars": 82792
   },
-  "missing_builds": 15,
-  "missing_day": "2026-12-25",
+  "missing_builds": 16,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-09T18:57:51Z",
   "result": "ok",
   "skills": [
@@ -92607,8 +92726,8 @@
    "repo": "utkusen/sast-skills",
    "stars": 1402
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-23T11:57:17Z",
   "result": "ok",
   "skills": [
@@ -92797,8 +92916,8 @@
    "repo": "uxpilot-ai/frontend-design-skill",
    "stars": 211
   },
-  "missing_builds": 1,
-  "missing_day": "2026-12-25",
+  "missing_builds": 2,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-25T19:40:41Z",
   "result": "ok",
   "skills": [
@@ -93337,8 +93456,8 @@
   ]
  },
  "vikramkathole23/exasol-agent-skills": {
-  "checked_commit": "eff6bbfeec884759be88a34297962ef90d37ab15",
-  "checked_on": "2026-12-25",
+  "checked_commit": "e0c0b92f161599759f0efe9271c14a77b10f5c55",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -93348,12 +93467,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "vikramkathole23",
-   "pushed_at": "2026-12-25T08:28:17Z",
+   "pushed_at": "2026-12-26T06:52:37Z",
    "repo": "vikramkathole23/exasol-agent-skills",
    "stars": 161
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T08:28:17Z",
+  "pushed_at": "2026-12-26T06:52:37Z",
   "result": "rejected:no_valid_skill"
  },
  "vinvcn/mattpocock-skills-zh-CN": {
@@ -93504,8 +93623,8 @@
   ]
  },
  "virgiliojr94/book-to-skill": {
-  "checked_commit": "f1ff43e4f0f940a45731b7736efd36a087c4a713",
-  "checked_on": "2026-12-24",
+  "checked_commit": "c5eb6e85934d9abd1fdc33fafb266a2c78ef13c8",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "master",
   "meta": {
@@ -93515,16 +93634,16 @@
    "fork": false,
    "license": "MIT",
    "owner": "virgiliojr94",
-   "pushed_at": "2026-12-23T22:00:02Z",
+   "pushed_at": "2026-12-26T00:53:24Z",
    "repo": "virgiliojr94/book-to-skill",
-   "stars": 40832
+   "stars": 40948
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-23T22:00:02Z",
+  "pushed_at": "2026-12-26T00:53:24Z",
   "result": "ok",
   "skills": [
    {
-    "description": "Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search `), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI, Amp, Cla",
+    "description": "Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search 'Pro Git'`), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI,",
     "name": "book-to-skill",
     "path": "SKILL.md"
    }
@@ -93650,8 +93769,8 @@
    "repo": "vllm-project/vllm-ascend",
    "stars": 3466
   },
-  "missing_builds": 7,
-  "missing_day": "2026-12-25",
+  "missing_builds": 8,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-18T10:35:00Z",
   "result": "ok",
   "skills": [
@@ -94368,8 +94487,8 @@
    "repo": "weave-os/router",
    "stars": 6244
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-12T07:30:13Z",
   "result": "ok",
   "skills": [
@@ -94835,8 +94954,8 @@
    "repo": "whystrohm/shotkit",
    "stars": 102
   },
-  "missing_builds": 12,
-  "missing_day": "2026-12-25",
+  "missing_builds": 13,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-07T02:57:17Z",
   "result": "ok",
   "skills": [
@@ -95123,8 +95242,8 @@
    "repo": "workersio/skills",
    "stars": 249
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-07-31T12:11:36Z",
   "result": "ok",
   "skills": [
@@ -95524,8 +95643,8 @@
    "repo": "xiao24bei/xiaobei-skill",
    "stars": 679
   },
-  "missing_builds": 4,
-  "missing_day": "2026-12-25",
+  "missing_builds": 5,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-11T15:34:48Z",
   "result": "ok",
   "skills": [
@@ -95745,8 +95864,8 @@
   ]
  },
  "xingkongliang/skills-manager": {
-  "checked_commit": "15bd5d4aa7c77f48188171168e8dc7152d7be6b3",
-  "checked_on": "2026-12-25",
+  "checked_commit": "28c9f62effb865aeb22849f6d199db50769eb0c8",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -95756,12 +95875,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "xingkongliang",
-   "pushed_at": "2026-12-25T02:20:54Z",
+   "pushed_at": "2026-12-25T21:22:27Z",
    "repo": "xingkongliang/skills-manager",
-   "stars": 8252
+   "stars": 8263
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T02:20:54Z",
+  "pushed_at": "2026-12-25T21:22:27Z",
   "result": "ok",
   "skills": [
    {
@@ -96936,8 +97055,8 @@
    "repo": "ythx-101/ask-search",
    "stars": 538
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-12T18:58:47Z",
   "result": "ok",
   "skills": [
@@ -96984,8 +97103,8 @@
    "repo": "ythx-101/x-tweet-fetcher",
    "stars": 1024
   },
-  "missing_builds": 8,
-  "missing_day": "2026-12-25",
+  "missing_builds": 9,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-12T18:48:03Z",
   "result": "ok",
   "skills": [
@@ -97032,8 +97151,8 @@
    "repo": "yushui2022/Moltskin-Browser",
    "stars": 78
   },
-  "missing_builds": 9,
-  "missing_day": "2026-12-25",
+  "missing_builds": 10,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-15T14:39:35Z",
   "result": "ok",
   "skills": [
@@ -97102,8 +97221,8 @@
    "repo": "yuwen-cool/yuwen-publish-precheck",
    "stars": 826
   },
-  "missing_builds": 24,
-  "missing_day": "2026-12-25",
+  "missing_builds": 25,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-08T09:53:29Z",
   "result": "ok",
   "skills": [
@@ -97158,8 +97277,8 @@
    "repo": "yzddmr6/android-mainline-port",
    "stars": 153
   },
-  "missing_builds": 10,
-  "missing_day": "2026-12-25",
+  "missing_builds": 11,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-15T02:46:06Z",
   "result": "ok",
   "skills": [
@@ -97186,8 +97305,8 @@
    "repo": "yzlin286-wq/Deepscient",
    "stars": 983
   },
-  "missing_builds": 14,
-  "missing_day": "2026-12-25",
+  "missing_builds": 15,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-10-25T17:34:43Z",
   "result": "ok",
   "skills": [
@@ -97681,8 +97800,8 @@
   "result": "rejected:no_license"
  },
  "zenbu-labs/terminal-browser": {
-  "checked_commit": "19ebbe5de374b9fd4ff09dd9fae6efbe09c2222c",
-  "checked_on": "2026-12-25",
+  "checked_commit": "7fa76690a63bdcc2d95b10b6559d53925dbc56fc",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -97692,12 +97811,12 @@
    "fork": false,
    "license": "MIT",
    "owner": "zenbu-labs",
-   "pushed_at": "2026-12-25T09:06:31Z",
+   "pushed_at": "2026-12-26T09:37:15Z",
    "repo": "zenbu-labs/terminal-browser",
-   "stars": 5495
+   "stars": 5503
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-25T09:06:31Z",
+  "pushed_at": "2026-12-26T09:37:15Z",
   "result": "ok",
   "skills": [
    {
@@ -97956,8 +98075,8 @@
    "repo": "zenstory-ai/oh-story-claudecode",
    "stars": 9581
   },
-  "missing_builds": 5,
-  "missing_day": "2026-12-25",
+  "missing_builds": 6,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-19T16:08:02Z",
   "result": "ok",
   "skills": [
@@ -98243,9 +98362,29 @@
   "pushed_at": "2026-11-13T16:59:39Z",
   "result": "rejected:no_valid_skill"
  },
+ "zhenbai123/GPT-code-video-skills": {
+  "checked_commit": "7a6898e4fff7301ea1aa74794956874fba1ff68a",
+  "checked_on": "2026-12-26",
+  "checker": 2,
+  "default_branch": "main",
+  "meta": {
+   "archived": false,
+   "created_at": "2026-12-12T08:03:30Z",
+   "default_branch": "main",
+   "fork": false,
+   "license": "MIT",
+   "owner": "zhenbai123",
+   "pushed_at": "2026-12-26T09:17:22Z",
+   "repo": "zhenbai123/GPT-code-video-skills",
+   "stars": 1565
+  },
+  "missing_builds": 0,
+  "pushed_at": "2026-12-26T09:17:22Z",
+  "result": "rejected:no_valid_skill"
+ },
  "zhoushoujianwork/easyeda-agent": {
   "checked_commit": "add9e801a3351d8d56f85c3bb6a3749bca8f22c3",
-  "checked_on": "2026-12-25",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -98255,12 +98394,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "zhoushoujianwork",
-   "pushed_at": "2026-12-24T13:39:21Z",
+   "pushed_at": "2026-12-26T11:28:58Z",
    "repo": "zhoushoujianwork/easyeda-agent",
-   "stars": 1673
+   "stars": 1685
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-24T13:39:21Z",
+  "pushed_at": "2026-12-26T11:28:58Z",
   "result": "ok",
   "skills": [
    {
@@ -98287,8 +98426,8 @@
    "repo": "zhouxiaoka/autoclip",
    "stars": 21741
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-12-04T05:47:52Z",
   "result": "ok",
   "skills": [
@@ -98324,8 +98463,8 @@
    "repo": "zhuyansen/agent-skills-hub",
    "stars": 522
   },
-  "missing_builds": 22,
-  "missing_day": "2026-12-25",
+  "missing_builds": 23,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-30T13:23:02Z",
   "result": "ok",
   "skills": [
@@ -98447,8 +98586,8 @@
   ]
  },
  "zhuyansen/awesome-claude-video-skills": {
-  "checked_commit": "85c89752c435d43c2a634bc458dbc36d044a69a1",
-  "checked_on": "2026-12-24",
+  "checked_commit": "5fbb5ffddc34e16a2a48026d4b893b40f1c102aa",
+  "checked_on": "2026-12-26",
   "checker": 2,
   "default_branch": "main",
   "meta": {
@@ -98458,12 +98597,12 @@
    "fork": false,
    "license": "NOASSERTION",
    "owner": "zhuyansen",
-   "pushed_at": "2026-12-23T15:13:07Z",
+   "pushed_at": "2026-12-25T15:03:53Z",
    "repo": "zhuyansen/awesome-claude-video-skills",
-   "stars": 4218
+   "stars": 4303
   },
   "missing_builds": 0,
-  "pushed_at": "2026-12-23T15:13:07Z",
+  "pushed_at": "2026-12-25T15:03:53Z",
   "result": "rejected:no_valid_skill"
  },
  "zhuyansen/new-term-radar": {
@@ -98613,8 +98752,8 @@
    "repo": "zx029w/zhuangxiu-skills",
    "stars": 109
   },
-  "missing_builds": 20,
-  "missing_day": "2026-12-25",
+  "missing_builds": 21,
+  "missing_day": "2026-12-26",
   "pushed_at": "2026-11-12T02:27:35Z",
   "result": "ok",
   "skills": [
